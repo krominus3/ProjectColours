@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class SaveObject : MonoBehaviour
 {
     private GameObject gameSaverObj;
-    private GameSaver gameSaver;
+    private GameSaveLoad gameSaver;
 
 
     private void OnEnable()
@@ -17,7 +17,7 @@ public class SaveObject : MonoBehaviour
                 if (gameSaverObj.transform.parent == null) break;
                 gameSaverObj = gameSaverObj.transform.parent.gameObject;
             }
-            if (gameSaverObj != null) gameSaver = gameSaverObj.GetComponent<GameSaver>();
+            if (gameSaverObj != null) gameSaver = gameSaverObj.GetComponent<GameSaveLoad>();
             else return;
         }
         // gameSaver.SaveAction.action.started += save;

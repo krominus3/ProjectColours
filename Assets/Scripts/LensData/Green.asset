@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 488bb7f2c51ae8248a4e775a7994a9ab, type: 3}
   m_Name: Green
   m_EditorClassIdentifier: Assembly-CSharp::LensData
-  type: 4
+  type: 2
   tintColor: {r: 0.36000386, g: 1, b: 0.23137254, a: 1}
   icon: {fileID: 0}
   worldTint: {r: 0.4411102, g: 1, b: 0.27843142, a: 0.34901962}

@@ -13,17 +13,22 @@ public class SavePlayerData
 }
 
 [Serializable]
+public class PlayerData
+{
+    private Vector3 position;
+
+    public Vector3 Position
+    {
+        get => position;
+        set => position = value;
+    }
+}
+
+[Serializable]
 public class SaveBlockData
 {
     public Vector3 position, scale, dir;
     public Quaternion rotation;
     public bool isActiveDir, isActiveSize, inOut;
     public LensType color;
-}
-
-[Serializable]
-public class SaveDataList
-{
-    public List<SaveBlockData> blocks = new List<SaveBlockData>();
-    public List<SavePlayerData> players = new List<SavePlayerData>();
 }

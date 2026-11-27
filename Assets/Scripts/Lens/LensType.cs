@@ -4,11 +4,11 @@ public enum LensType
     Red,
     Green,
     Blue,   
-    Yellow,
+    Yellow,  // Red+Green
     Purple,  // Red+Blue
-    Orange,  // Red+Yellow
-    Cyan,    // Blue+Yellow
+    Orange,  //
+    Cyan,    // Blue+Green
     White,   // All at one time
-    Black    // ���������� / �����
+    Black    //
 
 }
