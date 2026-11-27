@@ -5,29 +5,25 @@ using UnityEngine;
 [Serializable]
 public class SavePlayerData
 {
-    public GameObject id;
     public Vector3 position;
     public Quaternion rotation;
-    public bool has2Jump;
-    public bool hasDash;
-    public PlayerCameraControl cameraPivot;
+    public bool has2Jump, hasDash;
     public float cameraX;
-    public List<LensData> lenses;
+    public List<LensType> lenses;
 }
 
 [Serializable]
-public class SaveObj
+public class SaveBlockData
 {
-    public bool isPlayer;
-    public GameObject id;
-    public Vector3 position;
+    public Vector3 position, scale, dir;
     public Quaternion rotation;
-    public Vector3 scale;
+    public bool isActiveDir, isActiveSize, inOut;
+    public LensType color;
 }
 
 [Serializable]
 public class SaveDataList
 {
-    public List<SaveObj> objs = new List<SaveObj>();
+    public List<SaveBlockData> blocks = new List<SaveBlockData>();
     public List<SavePlayerData> players = new List<SavePlayerData>();
 }

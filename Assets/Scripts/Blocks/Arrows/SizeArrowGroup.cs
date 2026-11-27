@@ -1,4 +1,6 @@
 using System;
+using NaughtyAttributes;
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -12,11 +14,13 @@ using UnityEngine;
 /// </summary>
 public class SizeArrowGroup : MonoBehaviour
 {
+    
+    public bool isActive;
     [Tooltip("Начальное состояние: true = стрелки наружу, false = внутрь.")]
     [SerializeField] private bool outward = true;
 
     [Tooltip("Если пусто, стрелки ищутся среди дочерних объектов.")]
-    [SerializeField] private SizeArrow[] arrows;
+    [SerializeField] private SizeArrow arrow;
     [SerializeField] private MeshRenderer mesh;
     [SerializeField] private Material[] inOut;
 
@@ -27,20 +31,20 @@ public class SizeArrowGroup : MonoBehaviour
 
     private void Awake()
     {
-        if (arrows == null || arrows.Length == 0)
-            arrows = GetComponentsInChildren<SizeArrow>(true);
+        if (arrow == null)
+            arrow = GetComponentInChildren<SizeArrow>(true);
+        SetActive(isActive);
     }
+    public void SetActive(bool isActive) => arrow.SetActive(isActive);
 
     private void OnEnable()
     {
-        foreach (var arrow in arrows)
-            if (arrow != null) arrow.Interacted += OnArrowInteracted;
+        if (arrow != null) arrow.Interacted += OnArrowInteracted;
     }
 
     private void OnDisable()
     {
-        foreach (var arrow in arrows)
-            if (arrow != null) arrow.Interacted -= OnArrowInteracted;
+        if (arrow != null) arrow.Interacted -= OnArrowInteracted;
     }
 
     private void Start()

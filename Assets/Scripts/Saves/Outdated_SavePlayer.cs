@@ -35,29 +35,29 @@ public class SavePlayer : MonoBehaviour
             if (gameSaverObj != null) gameSaver = gameSaverObj.GetComponent<GameSaver>();
             else return;
         }
-        gameSaver.SaveAction.action.started += save;
+        // gameSaver.SaveAction.action.started += save;
     }
 
     private void OnDisable()
     {
         if (gameSaver == null) return;
-        gameSaver.SaveAction.action.started -= save;
+        // gameSaver.SaveAction.action.started -= save;
     }
 
-    private void save(InputAction.CallbackContext context)
-    {
-        gameSaver.playerData.Add(
-            new SavePlayerData
-            { 
-                id = gameObject, 
-                position = transform.position,
-                rotation = transform.rotation,
-                has2Jump = playerMovement._ExtraJump,
-                hasDash = playerDash._CanDash,
-                cameraPivot = cameraPivot,
-                cameraX = cameraPivot._xRotation,
-                lenses = inventory._equipped
-            }
-        );
-    }
+    // private void save(InputAction.CallbackContext context)
+    // {
+    //     gameSaver.playerData.Add(
+    //         new SavePlayerData
+    //         { 
+    //             id = gameObject, 
+    //             position = transform.position,
+    //             rotation = transform.rotation,
+    //             has2Jump = playerMovement._ExtraJump,
+    //             hasDash = playerDash._CanDash,
+    //             cameraPivot = cameraPivot,
+    //             cameraX = cameraPivot._xRotation,
+    //             lenses = inventory._equipped
+    //         }
+    //     );
+    // }
 }

@@ -31,3 +31,21 @@ MonoBehaviour:
   - a: 2
     b: 5
     result: 1
+  - a: 2
+    b: 1
+    result: 2
+  - a: 2
+    b: 4
+    result: 2
+  - a: 7
+    b: 4
+    result: 7
+  - a: 7
+    b: 3
+    result: 7
+  - a: 5
+    b: 1
+    result: 5
+  - a: 5
+    b: 3
+    result: 5

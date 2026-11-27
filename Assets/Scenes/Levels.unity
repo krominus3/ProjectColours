@@ -1086,6 +1086,10 @@ PrefabInstance:
       propertyPath: isActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4608694313472458763, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+      propertyPath: isActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7426113811238014545, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
       propertyPath: m_Name
       value: Red Variant
@@ -2019,9 +2023,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLensInput
   inventory: {fileID: 734860315}
   quickLenses:
-  - {fileID: 11400000, guid: 7b81387f847fe0b45a00c86409e64052, type: 2}
-  - {fileID: 11400000, guid: de827a45580ae3043a934f342b416533, type: 2}
-  - {fileID: 11400000, guid: ca3ec130b2c01f244ae393978f41ec01, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   scrollAction: {fileID: -682546711771868486, guid: 6d7c429c7d3ee8d42a59330316a380f8, type: 3}
 --- !u!114 &734860317
 MonoBehaviour:
@@ -2036,9 +2040,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BPlayerLensInput
   inventory: {fileID: 734860315}
-  firstLens: {fileID: 11400000, guid: de827a45580ae3043a934f342b416533, type: 2}
-  SecondLens: {fileID: 11400000, guid: 7b81387f847fe0b45a00c86409e64052, type: 2}
-  ThirdLens: {fileID: 11400000, guid: 26928ad6feccbbf4e81febba83e261be, type: 2}
+  firstLens: {fileID: 0}
+  SecondLens: {fileID: 0}
+  ThirdLens: {fileID: 0}
   firstLensAction: {fileID: -4305970294647751850, guid: 69e39490ee6305f4b9b1ed91acec5095, type: 3}
   SecondLensAction: {fileID: 8596601299894285678, guid: 69e39490ee6305f4b9b1ed91acec5095, type: 3}
   ThirdLensAction: {fileID: -5307971847597806785, guid: 69e39490ee6305f4b9b1ed91acec5095, type: 3}
@@ -2083,14 +2087,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 734860309}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28e09c4fe7c549d41911b75d0852f612, type: 3}
+  m_Script: {fileID: 11500000, guid: 6505c24275c0e3d4d8192c00ce76001d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SavePlayer
-  cameraPivot: {fileID: 1160067962}
-  playerMovement: {fileID: 734860314}
-  playerDash: {fileID: 734860318}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLinks
+  characterController: {fileID: 734860310}
+  cameraControl: {fileID: 1160067962}
   inventory: {fileID: 734860315}
-  gameSaver: {fileID: 1522965974}
+  movement: {fileID: 734860314}
+  dash: {fileID: 734860318}
 --- !u!1001 &736815108
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2241,6 +2245,10 @@ PrefabInstance:
       propertyPath: isActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4608694313472458763, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+      propertyPath: isActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7426113811238014545, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
       propertyPath: m_Name
       value: Red Variant
@@ -2315,6 +2323,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3656564530317866075, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+      propertyPath: isActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4608694313472458763, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
       propertyPath: isActive
       value: 0
       objectReference: {fileID: 0}
@@ -3399,10 +3411,6 @@ PrefabInstance:
       propertyPath: isActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7197011004741565304, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 221ee028ddd93ce4aa267324acef054b, type: 2}
     - target: {fileID: 8359731061712559341, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: m_Name
       value: Yellow Variant
@@ -3990,6 +3998,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3656564530317866075, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+      propertyPath: isActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4608694313472458763, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
       propertyPath: isActive
       value: 0
       objectReference: {fileID: 0}
@@ -4977,7 +4989,7 @@ GameObject:
   - component: {fileID: 1522965974}
   m_Layer: 0
   m_Name: GameSaver
-  m_TagString: Block
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5024,11 +5036,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6038925216a19b949bc5ca50d5455cd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSaver
-  objsData: []
-  playerData: []
   inventory: {fileID: 734860315}
-  saveAction: {fileID: 6493102176643124331, guid: d5ae9161b4adcab4397871f4d7718b86, type: 3}
-  loadAction: {fileID: -1837593950996480363, guid: d5ae9161b4adcab4397871f4d7718b86, type: 3}
+  playerId: {fileID: 734860320}
+  prefabs:
+  - {fileID: 4651477126132316730, guid: 6e1293dab7578ce4ba0d7f600ad804d5, type: 3}
+  - {fileID: 7426113811238014545, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+  - {fileID: 8359731061712559341, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+  - {fileID: 37709034827500702, guid: 492b7eda822f65948a28a3e763ad1470, type: 3}
+  - {fileID: 3153249132280234517, guid: 44cfb0fd4a8a0fc4f82997f63cb6ce48, type: 3}
+  - {fileID: 7838308194247664962, guid: 2724de16b0bc42c41928248826c5724e, type: 3}
+  - {fileID: 0}
+  - {fileID: 876885798337715855, guid: b0f1aac9d139baf49ba6c0a231982387, type: 3}
+  - {fileID: 803764976142828442, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
+  - {fileID: 803764976142828442, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
+  colors:
+  - {fileID: 11400000, guid: de827a45580ae3043a934f342b416533, type: 2}
+  - {fileID: 11400000, guid: 26928ad6feccbbf4e81febba83e261be, type: 2}
+  - {fileID: 11400000, guid: 7b81387f847fe0b45a00c86409e64052, type: 2}
 --- !u!1001 &1568186648
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6427,7 +6451,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21ea9348fb8f98846b0d4e4b9fc134d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LensSlotUI
-  lens: {fileID: 11400000, guid: 26928ad6feccbbf4e81febba83e261be, type: 2}
+  lens: {fileID: 0}
   inventory: {fileID: 734860315}
   slotImage: {fileID: 2050147555}
   activeColor: {r: 0.9843137, g: 0.6901961, b: 0.23137255, a: 1}
@@ -6578,7 +6602,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21ea9348fb8f98846b0d4e4b9fc134d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LensSlotUI
-  lens: {fileID: 11400000, guid: de827a45580ae3043a934f342b416533, type: 2}
+  lens: {fileID: 0}
   inventory: {fileID: 734860315}
   slotImage: {fileID: 2081328121}
   activeColor: {r: 0.9843137, g: 0.6901961, b: 0.23137255, a: 1}
@@ -6677,7 +6701,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21ea9348fb8f98846b0d4e4b9fc134d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LensSlotUI
-  lens: {fileID: 11400000, guid: 7b81387f847fe0b45a00c86409e64052, type: 2}
+  lens: {fileID: 0}
   inventory: {fileID: 734860315}
   slotImage: {fileID: 2124862446}
   activeColor: {r: 0.9843137, g: 0.6901961, b: 0.23137255, a: 1}

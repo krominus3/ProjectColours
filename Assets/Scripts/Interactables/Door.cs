@@ -1,11 +1,10 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Door : MonoBehaviour
 {
     [SerializeField] Vector3 moveDirection;
     [SerializeField] float moveTime = 0.5f;
-    [SerializeField] Button button;
+    [SerializeField] PhysicButton button;
 
     private bool isMoving;
     private float moveSpeed;

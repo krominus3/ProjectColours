@@ -14,16 +14,16 @@ public class SPlayerLensInput : MonoBehaviour
     {
         if (inventory == null)
         {
-            Debug.LogWarning("Не подключен инвентарь!");
+            Debug.LogWarning("пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!");
             inventory = FindAnyObjectByType<LensInventory>();
         }
         if (quickLenses == null)
         {
-            Debug.LogWarning("Не подключены линзы!");
+            Debug.LogWarning("пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ!");
         }
         if (scrollAction == null)
         {
-            Debug.LogError("Не подключен переключатель линз!");
+            Debug.LogError("пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ!");
         }
     }
 
@@ -53,11 +53,11 @@ public class SPlayerLensInput : MonoBehaviour
         if (quickLenses.Length == 0) return;
 
         _currentIndex += direction;
-        // Зацикливание
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (_currentIndex < 0) _currentIndex = quickLenses.Length - 1;
         if (_currentIndex >= quickLenses.Length) _currentIndex = 0;
 
-        // Снимаем все и надеваем текущую
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         inventory.ClearAll();
         inventory.Equip(quickLenses[_currentIndex]);
     }

@@ -1,5 +1,4 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -46,13 +45,13 @@ public abstract class BlockArrow : MonoBehaviour
     {
         if (visualObject != null)
         {
-            visualObject.gameObject.SetActive(isActive);
             visualObject.enabled = isActive;
+            visualObject.gameObject.SetActive(isActive);
         }
         else
         {
             gameObject.SetActive(isActive);
-            //gameObject.GetComponent<Renderer>().enabled = isActive;
+            gameObject.GetComponent<Renderer>().enabled = isActive;
         }
     }
 

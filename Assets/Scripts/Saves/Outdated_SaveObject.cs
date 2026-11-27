@@ -20,25 +20,25 @@ public class SaveObject : MonoBehaviour
             if (gameSaverObj != null) gameSaver = gameSaverObj.GetComponent<GameSaver>();
             else return;
         }
-        gameSaver.SaveAction.action.started += save;
+        // gameSaver.SaveAction.action.started += save;
     }
 
     private void OnDisable()
     {
         if (gameSaver == null) return;
-        gameSaver.SaveAction.action.started -= save;
+        // gameSaver.SaveAction.action.started -= save;
     }
 
     private void save(InputAction.CallbackContext context)
     {
-        gameSaver.objsData.Add(
-            new SaveObj
-            { 
-                id = gameObject, 
-                position = transform.position, 
-                rotation = transform.rotation, 
-                scale = transform.localScale
-            }
-        );
+        // gameSaver.objsData.Add(
+        //     new SaveObj
+        //     { 
+        //         id = gameObject, 
+        //         position = transform.position, 
+        //         rotation = transform.rotation, 
+        //         scale = transform.localScale
+        //     }
+        // );
     }
 }

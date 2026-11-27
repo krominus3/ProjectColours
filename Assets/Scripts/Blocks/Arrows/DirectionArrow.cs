@@ -1,7 +1,6 @@
 using System;
 using NaughtyAttributes;
 using Unity.Mathematics;
-using Unity.Properties;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -19,7 +18,7 @@ public class DirectionArrow : BlockArrow
     [SerializeField] private bool requireAimAtArrow = false;
     [Header("Выбор направления")]
     [Dropdown("GetVectorValues"),SerializeField,OnValueChanged("SetRotation")]
-    private Vector3 dir = Vector3.up;
+    public Vector3 dir = Vector3.up;
     private DropdownList<Vector3> GetVectorValues()
     {
         return new DropdownList<Vector3>()
@@ -49,7 +48,7 @@ public class DirectionArrow : BlockArrow
         SetRotation();
     }
 
-    private void SetRotation() => transform.localEulerAngles = new Vector3(dir.z*90f-dir.y*90f+Mathf.Abs(dir.y*90f),0,-dir.x*90f);
+    public void SetRotation() => transform.localEulerAngles = new Vector3(dir.z*90f-dir.y*90f+Mathf.Abs(dir.y*90f),0,-dir.x*90f);
 
     public Vector3 ForwardDirection => dir;
 }
