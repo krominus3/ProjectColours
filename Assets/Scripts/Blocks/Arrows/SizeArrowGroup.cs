@@ -1,6 +1,4 @@
 using System;
-using NaughtyAttributes;
-using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>

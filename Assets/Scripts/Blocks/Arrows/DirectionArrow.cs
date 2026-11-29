@@ -44,7 +44,6 @@ public class DirectionArrow : BlockArrow
             dir.y = MathF.Sign(hitSide.y);
         else
             dir.z = MathF.Sign(hitSide.z);
-        print(dir);
         SetRotation();
     }
 

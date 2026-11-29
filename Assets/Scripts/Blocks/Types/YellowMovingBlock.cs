@@ -2,16 +2,16 @@ using UnityEngine;
 
 public class YellowMovingBlock : MonoBehaviour
 {
-    [Header("Ïàðàìåòðû äâèæåíèÿ")]
+    [Header("Параметры движения")]
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private LayerMask wallMask = ~0;
 
-    [Header("Ïàðàìåòðû òîëêàíèÿ (áåç ñòðåëêè)")]
+    [Header("Параметры толкания (если нет стрелки)")]
     [SerializeField] private float pushDistance = 1f;
     [SerializeField] private float inputBufferTime = 0.5f;
 
-    [Header("Ñòðåëêà")]
-    [Tooltip("Ññûëêà íà ñòðåëêó (DirectionArrow).")]
+    [Header("Стрелка")]
+    [Tooltip("Стрелка на блоке (DirectionArrow).")]
     [SerializeField] private DirectionArrow arrow;
 
     private ColoredBlock _block;
@@ -21,12 +21,12 @@ public class YellowMovingBlock : MonoBehaviour
     private Vector3 _moveDirection;
     private Vector3 _targetPosition;
 
-    // Áóôåð íàæàòèÿ
+    // Буфер нажатия
     private Vector3 _bufferedDirection;
     private bool _hasBufferedInput = false;
     private float _bufferTimer = 0f;
 
-    // Ïðîâåðÿåì, åñòü ëè àêòèâíàÿ ñòðåëêà
+    // Проверка, есть ли активная стрелка
     private bool hasArrow => arrow != null && arrow.isActive;
 
     private bool IsYellow => _block == null || _block.currentColor == LensType.Yellow;
@@ -48,15 +48,15 @@ public class YellowMovingBlock : MonoBehaviour
         if (arrow != null) arrow.Interacted -= OnArrowInteracted;
     }
 
-    // Ñòðåëêà ïîâ¸ðíóòà èãðîêîì. Âðàùàåòñÿ îíà ïðè ËÞÁÎÌ öâåòå áëîêà.
-    // Åõàòü áëîê íà÷í¸ò ñðàçó, òîëüêî åñëè îí ñåé÷àñ æ¸ëòûé;
-    // èíà÷å ïîäõâàòèò íàïðàâëåíèå, êîãäà ñòàíåò æ¸ëòûì (ñì. Update).
+    // Стрелка поворачивается игроком. Обработчик мы получаем после того, как
+    // поворот уже произошёл, поэтому здесь мы не двигаем блок;
+    // сама логика вращения находится в Update.
     private void OnArrowInteracted(BlockArrow _)
     {
-        if (!hasArrow || !IsYellow) return;
+        if (!hasArrow || !IsYellow || _moveDirection == arrow.ForwardDirection) return;
 
         _moveDirection = arrow.ForwardDirection;
-        _targetPosition = _rootObject.position + _moveDirection * 100f;
+        // _targetPosition = _rootObject.position + _moveDirection * 100f;
         _isMoving = true;
     }
 
@@ -64,7 +64,7 @@ public class YellowMovingBlock : MonoBehaviour
     {
         if (!IsYellow) return;
 
-        // Ñî ñòðåëêîé áëîê åäåò ñàì (ïîñòîÿííîå äâèæåíèå)
+        // Если стрелка есть, блок всегда движется в её направлении
         if (hasArrow)
         {
             if (!_isMoving && _targetPosition == _rootObject.position)
@@ -74,18 +74,18 @@ public class YellowMovingBlock : MonoBehaviour
             }
         }
 
-        // Äâèæåíèå
+        // Движение
         if (_isMoving)
         {
             MoveBlock();
         }
-        // Ãðàâèòàöèÿ (òîëüêî áåç ñòðåëêè)
+        // Гравитация (если нет стрелки)
         else if (!hasArrow)
         {
             ApplyGravity();
         }
 
-        // Îáðàáîòêà áóôåðà íàæàòèÿ
+        // Обработка буфера нажатия
         if (_hasBufferedInput)
         {
             _bufferTimer -= Time.deltaTime;
@@ -104,16 +104,15 @@ public class YellowMovingBlock : MonoBehaviour
 
     public void Interact(Vector3 playerLookDirection, Vector3 hitPoint)
     {
-        // Ñî ñòðåëêîé: èãðîê íàæàë íà ñàì áëîê. Ñòðåëêà ðåàãèðóåò íà ýòî, òîëüêî åñëè
-        // ó íå¸ ðàçðåøåíî «ëþáàÿ ÷àñòü áëîêà». Íàæàòèå ïðÿìî íà ñòðåëêó ïðèõîäèò
-        // îòäåëüíî, ÷åðåç ñîáûòèå Interacted (ñì. OnArrowInteracted).
+        // Если стрелка есть: она сама поворачивается на 90°, после чего
+        // вызывается Interacted (см. OnArrowInteracted).
         if (hasArrow)
         {
             if (arrow.AcceptsAnyPartOfBlock) arrow.Interact(hitPoint);
             return;
         }
 
-        // Áåç ñòðåëêè: òîëêàíèå ðàáîòàåò òîëüêî ó æ¸ëòîãî áëîêà
+        // Нет стрелки: толкаем блок в направлении взгляда игрока
         if (!IsYellow) return;
 
         Vector3 flatDir = new Vector3(playerLookDirection.x, 0, playerLookDirection.z).normalized;
@@ -153,7 +152,7 @@ public class YellowMovingBlock : MonoBehaviour
             _isMoving = false;
             _targetPosition = _rootObject.position;
 
-            // Âàæíî: ñîõðàíèòü áàçîâîå ñîñòîÿíèå äëÿ ñèíåãî áëîêà
+            // Важно: сохраняем базовые параметры для BlueSizeBlock
             var blueBlock = GetComponent<BlueSizeBlock>();
             if (blueBlock != null) blueBlock.SaveBaseTransform();
             return;
@@ -172,7 +171,7 @@ public class YellowMovingBlock : MonoBehaviour
                 _rootObject.position = _targetPosition;
                 _isMoving = false;
 
-                // Âàæíî: ñîõðàíèòü íîâóþ ïîçèöèþ äëÿ BlueSizeBlock
+                // Важно: сохраняем новую позицию для BlueSizeBlock
                 var blueBlock = GetComponent<BlueSizeBlock>();
                 if (blueBlock != null) blueBlock.SaveBaseTransform();
             }
@@ -184,11 +183,10 @@ public class YellowMovingBlock : MonoBehaviour
 
     private void ApplyGravity()
     {
-        // Â ïåðâûå êàäðû ïîñëå çàãðóçêè ñöåíû deltaTime áûâàåò áîëüøèì, îãðàíè÷èâàåì øàã
+        // На каждом кадре смещаемся вниз на deltaTime, чтобы не проваливаться
         float step = moveSpeed * Mathf.Min(Time.deltaTime, 0.05f);
 
-        // Òîíêèé áîêñ ïî ðàçìåðó íèæíåé ãðàíè áëîêà, ÷óòü âûøå ñàìîé ãðàíè (÷òîáû íå
-        // ïåðåñåêàòü ïîë, íà êîòîðîì áëîê ñòîèò). Ñìîòðèì, ñêîëüêî ñâîáîäíîãî ìåñòà äî ïîëà.
+        // Ищем землю под нижней гранью блока, чтобы не проскочить
         Vector3 scale = _rootObject.localScale;
         Vector3 half = new Vector3(scale.x * 0.5f * 0.95f, 0.02f, scale.z * 0.5f * 0.95f);
         Vector3 origin = _rootObject.position + Vector3.down * (scale.y * 0.5f - GroundSkin - half.y);
@@ -196,7 +194,8 @@ public class YellowMovingBlock : MonoBehaviour
         int count = Physics.BoxCastNonAlloc(origin, half, Vector3.down, _groundHits, _rootObject.rotation,
                                             step + GroundSkin, wallMask, QueryTriggerInteraction.Ignore);
 
-        // Ïàäàåì íå äàëüøå ïîëà: ïîñëåäíèé øàã óêîðà÷èâàåòñÿ, è áëîê âñòà¸ò ðîâíî íà ïîâåðõíîñòü
+        // Находим ближайшую землю: подставляем её расстояние, и блок плавно
+        // останавливается на поверхности
         float fall = step;
         for (int i = 0; i < count; i++)
         {
@@ -207,8 +206,8 @@ public class YellowMovingBlock : MonoBehaviour
         if (fall > 0.0005f)
             _rootObject.position += Vector3.down * fall;
 
-        // Áëîê «ñòîèò», öåëü äâèæåíèÿ = òåêóùàÿ ïîçèöèÿ (èíà÷å ïîñëå ïàäåíèÿ ñòðåëêà,
-        // âêëþ÷¸ííàÿ ïîçæå, íå ñìîãëà áû çàïóñòèòü áëîê: ñì. Update)
+        // Если не падаем, цель = текущая позиция (иначе блок будет падать,
+        // разрываясь от «прыжка»; см. Update)
         _targetPosition = _rootObject.position;
     }
 }

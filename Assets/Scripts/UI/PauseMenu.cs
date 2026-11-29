@@ -7,7 +7,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private InputActionReference pauseAction;
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private PlayerCameraControl cameraControl;
-    [SerializeField] private GameSaveLoad gameSaver;
+    [SerializeField] private SaveLoadManager gameSaver;
 
     
     [SerializeField] private Button continueButton;
@@ -15,6 +15,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private Button loadButton;
 
     private void Awake() {
+        if(gameSaver == null) gameSaver = FindAnyObjectByType<SaveLoadManager>();
         pauseMenu.SetActive(false);
         pauseAction.action.performed += PauseAction;
     }
@@ -28,8 +29,8 @@ public class PauseMenu : MonoBehaviour
         saveButton.onClick.AddListener(gameSaver.SaveData);
         saveButton.onClick.AddListener(Pause);
 
-        // loadButton.onClick.AddListener(gameSaver.LoadData);
-        // loadButton.onClick.AddListener(Pause);
+        loadButton.onClick.AddListener(gameSaver.LoadData);
+        loadButton.onClick.AddListener(Pause);
     }
     private void OnDisable() {
         pauseAction.action.Disable();

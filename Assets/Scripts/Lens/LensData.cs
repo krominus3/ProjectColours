@@ -7,8 +7,8 @@ public class LensData : ScriptableObject
     public Color tintColor = Color.white;
     public Sprite icon;
 
-    [Header("Визуал мира")]
-    public Color worldTint = Color.white;      // цвет затемнения камеры
+    [Header("Р’РёР·СѓР°Р» РјРёСЂР°")]
+    public Color worldTint = Color.white;      // С†РІРµС‚ Р·Р°С‚РµРјРЅРµРЅРёСЏ РєР°РјРµСЂС‹
     public float worldSaturation = 1f;
     public float worldContrast = 1f;
 }

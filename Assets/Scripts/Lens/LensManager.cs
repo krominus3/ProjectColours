@@ -53,14 +53,6 @@ public class LensManager : MonoBehaviour
     {
         if (fullscreenMaterial == null) return;
 
-        if (type == LensType.None) fullscreenMaterial.SetVector("_rgba", new Vector4(0f, 0f, 0f, 1f));
-        else if (type == LensType.Red) fullscreenMaterial.SetVector("_rgba", new Vector4(1f, 0f, 0f, 1f));
-        else if (type == LensType.Green) fullscreenMaterial.SetVector("_rgba", new Vector4(0f, 1f, 0f, 1f));
-        else if (type == LensType.Blue) fullscreenMaterial.SetVector("_rgba", new Vector4(0f, 0f, 1f, 1f));
-        else if (type == LensType.Cyan) fullscreenMaterial.SetVector("_rgba", new Vector4(-1f, 0f, 0f, 1f));
-        else if (type == LensType.Purple) fullscreenMaterial.SetVector("_rgba", new Vector4(0f, -1f, 0f, 1f));
-        else if (type == LensType.Yellow) fullscreenMaterial.SetVector("_rgba", new Vector4(0f, 0f, -1f, 1f));
-        else if (type == LensType.Orange) fullscreenMaterial.SetVector("_rgba", new Vector4(0.5f, 0f, -0.5f, 1f));
-        else if (type == LensType.White) fullscreenMaterial.SetVector("_rgba", new Vector4(1f, 1f, 1f, 1f));
+        fullscreenMaterial.SetVector("_rgba", ColorsData.Get(type));
     }
 }

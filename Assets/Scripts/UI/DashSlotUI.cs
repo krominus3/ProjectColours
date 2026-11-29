@@ -8,8 +8,7 @@ public class DashSlotUI : MonoBehaviour
     [SerializeField] private Image icon;
 
     [Header("Colours")]
-    [SerializeField] private Color activeColor   = new Color32(158,0,93,255);
-    [SerializeField] private Color inactiveColor = new Color32(50,50,50,255);
+    [SerializeField] private UIColorsData uiColors;
 
     private void Awake()
     {
@@ -33,7 +32,7 @@ public class DashSlotUI : MonoBehaviour
 
     private void Refresh(bool has)
     {
-        if (slot != null) slot.color = has ? activeColor : inactiveColor;
-        if (icon != null) icon.color = has ? activeColor : inactiveColor;
+        if (slot != null) slot.color = has ? uiColors.ActiveColor : uiColors.InactiveColor;
+        if (icon != null) icon.color = has ? uiColors.ActiveColor : uiColors.InactiveColor;
     }
 }

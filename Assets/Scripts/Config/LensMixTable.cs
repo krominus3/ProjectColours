@@ -15,7 +15,7 @@ public class LensMixTable : ScriptableObject
 
     public List<MixRule> rules = new();
 
-    // Кэш для быстрого поиска
+    // РљСЌС€ РґР»СЏ Р±С‹СЃС‚СЂРѕРіРѕ РїРѕРёСЃРєР°
     private Dictionary<(LensType, LensType), LensType> _cache;
 
     private void BuildCache()
@@ -24,7 +24,7 @@ public class LensMixTable : ScriptableObject
         foreach (var r in rules)
         {
             _cache[(r.a, r.b)] = r.result;
-            _cache[(r.b, r.a)] = r.result; // коммутативность
+            _cache[(r.b, r.a)] = r.result; // РєРѕРјРјСѓС‚Р°С‚РёРІРЅРѕСЃС‚СЊ
         }
     }
 
@@ -38,7 +38,7 @@ public class LensMixTable : ScriptableObject
         return _cache.TryGetValue((a, b), out var r) ? r : LensType.White;
     }
 
-    // Смешать список всех надетых линз
+    // РЎРјРµС€Р°С‚СЊ СЃРїРёСЃРѕРє РІСЃРµС… РЅР°РґРµС‚С‹С… Р»РёРЅР·
     public LensType MixAll(IEnumerable<LensType> lenses)
     {
         LensType acc = LensType.None;
