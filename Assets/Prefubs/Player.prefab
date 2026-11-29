@@ -1954,15 +1954,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8351932419533882388}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.70833963, z: 0, w: 0.70587176}
-  m_LocalPosition: {x: 0.78032345, y: 2.9232004, z: -0.0044996687}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1100154434865622930}
   - {fileID: 3159052351408167149}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3246078617106923676
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -2117,8 +2117,8 @@ MonoBehaviour:
   SecondLens: {fileID: 11400000, guid: 26928ad6feccbbf4e81febba83e261be, type: 2}
   ThirdLens: {fileID: 11400000, guid: 7b81387f847fe0b45a00c86409e64052, type: 2}
   firstLensAction: {fileID: -4305970294647751850, guid: 69e39490ee6305f4b9b1ed91acec5095, type: 3}
-  SecondLensAction: {fileID: 8596601299894285678, guid: 69e39490ee6305f4b9b1ed91acec5095, type: 3}
-  ThirdLensAction: {fileID: -5307971847597806785, guid: 69e39490ee6305f4b9b1ed91acec5095, type: 3}
+  secondLensAction: {fileID: 8596601299894285678, guid: 69e39490ee6305f4b9b1ed91acec5095, type: 3}
+  thirdLensAction: {fileID: -5307971847597806785, guid: 69e39490ee6305f4b9b1ed91acec5095, type: 3}
 --- !u!114 &5796110037063344749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2179,6 +2179,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SavePlayer
   playerLinks: {fileID: 3059820559427848831}
+  lenses:
+  - {fileID: 11400000, guid: de827a45580ae3043a934f342b416533, type: 2}
+  - {fileID: 11400000, guid: 26928ad6feccbbf4e81febba83e261be, type: 2}
+  - {fileID: 11400000, guid: 7b81387f847fe0b45a00c86409e64052, type: 2}
+  lensInput: {fileID: 0}
 --- !u!1 &8502696003595962819
 GameObject:
   m_ObjectHideFlags: 0

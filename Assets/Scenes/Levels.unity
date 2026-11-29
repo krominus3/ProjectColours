@@ -824,6 +824,14 @@ PrefabInstance:
       value: Red Variant
       objectReference: {fileID: 0}
     - target: {fileID: 7445233347146737192, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445233347146737192, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445233347146737192, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -2711,15 +2719,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8385606268928734356, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.9
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8385606268928734356, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.9
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8385606268928734356, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.9
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8385606268928734356, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3261,6 +3269,14 @@ PrefabInstance:
     - target: {fileID: 7426113811238014545, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
       propertyPath: m_Name
       value: Red Variant (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445233347146737192, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445233347146737192, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7445233347146737192, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3897,6 +3913,18 @@ PrefabInstance:
       value: Blue Variant
       objectReference: {fileID: 0}
     - target: {fileID: 61338764472181991, guid: 492b7eda822f65948a28a3e763ad1470, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 61338764472181991, guid: 492b7eda822f65948a28a3e763ad1470, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 61338764472181991, guid: 492b7eda822f65948a28a3e763ad1470, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 61338764472181991, guid: 492b7eda822f65948a28a3e763ad1470, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.04564
       objectReference: {fileID: 0}
@@ -3935,6 +3963,10 @@ PrefabInstance:
     - target: {fileID: 61338764472181991, guid: 492b7eda822f65948a28a3e763ad1470, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 61338764472181991, guid: 492b7eda822f65948a28a3e763ad1470, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4255,7 +4287,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game
   playerPrefab: {fileID: 2154490135470170602, guid: d6d8b49ab062a1e41aa2dd342cf175af, type: 3}
-  blockPrefab: {fileID: 8135704735208174219, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
+  blocksPrefabs:
+  - {fileID: 4273074282606070571, guid: 6e1293dab7578ce4ba0d7f600ad804d5, type: 3}
+  - {fileID: 2075742215801012032, guid: 32e1f06440f97284b8d01d913c9f0a23, type: 3}
+  - {fileID: 5765391233227715332, guid: 44cfb0fd4a8a0fc4f82997f63cb6ce48, type: 3}
+  - {fileID: 8882690061806108047, guid: 492b7eda822f65948a28a3e763ad1470, type: 3}
+  - {fileID: 8641014992267521950, guid: b0f1aac9d139baf49ba6c0a231982387, type: 3}
+  - {fileID: 1659326189174871123, guid: 2724de16b0bc42c41928248826c5724e, type: 3}
+  - {fileID: 1136003033327611388, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+  - {fileID: 4273074282606070571, guid: 6e1293dab7578ce4ba0d7f600ad804d5, type: 3}
+  - {fileID: 8135704735208174219, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
+  - {fileID: 4273074282606070571, guid: 6e1293dab7578ce4ba0d7f600ad804d5, type: 3}
   update: 0
   players:
   - {fileID: 734860321}

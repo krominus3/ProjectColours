@@ -13,7 +13,6 @@ using UnityEngine;
 public class SizeArrowGroup : MonoBehaviour
 {
     
-    public bool isActive;
     [Tooltip("Начальное состояние: true = стрелки наружу, false = внутрь.")]
     [SerializeField] private bool outward = true;
 
@@ -22,18 +21,29 @@ public class SizeArrowGroup : MonoBehaviour
     [SerializeField] private MeshRenderer mesh;
     [SerializeField] private Material[] inOut;
 
+    [SerializeField] private bool isActive;
+
     public bool IsOutward => outward;
 
     /// <summary>Состояние изменилось (параметр: true = наружу).</summary>
     public event Action<bool> Changed;
 
+    public bool IsActive
+    {
+        get => isActive;
+        set
+        {
+            arrow.SetActive(value);
+            isActive = value;
+        }
+    }
+
     private void Awake()
     {
         if (arrow == null)
             arrow = GetComponentInChildren<SizeArrow>(true);
-        SetActive(isActive);
+        IsActive = isActive;
     }
-    public void SetActive(bool isActive) => arrow.SetActive(isActive);
 
     private void OnEnable()
     {

@@ -43,13 +43,13 @@ public class Game : MonoBehaviour
         blocks = new List<SaveBlock>();
         foreach (var blockData in data.blocks)
         {
-            var block = Instantiate(Get(blockData.Color));
-            Get(blockData.Color).LoadData(blockData);
+            var block = Instantiate(GetPrefab(blockData.Color),blockData.Position,blockData.Rotation);
+            block.LoadData(blockData);
             blocks.Add(block);
         }
     }
     
-    private SaveBlock Get(LensType type) => type switch
+    private SaveBlock GetPrefab(LensType type) => type switch
     {
         LensType.None => blocksPrefabs[0],
         LensType.Red => blocksPrefabs[1],

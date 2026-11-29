@@ -18,7 +18,7 @@ public class DirectionArrow : BlockArrow
     [SerializeField] private bool requireAimAtArrow = false;
     [Header("Выбор направления")]
     [Dropdown("GetVectorValues"),SerializeField,OnValueChanged("SetRotation")]
-    public Vector3 dir = Vector3.up;
+    private Vector3 dir = Vector3.up;
     private DropdownList<Vector3> GetVectorValues()
     {
         return new DropdownList<Vector3>()
@@ -30,6 +30,16 @@ public class DirectionArrow : BlockArrow
             {"Forward", Vector3.forward},
             {"Back", Vector3.back}
         };
+    }
+
+    public Vector3 ForwardDirection
+    {
+        get => dir;
+        set
+        {
+            dir = value;
+            SetRotation();
+        }
     }
 
     public override bool AcceptsAnyPartOfBlock => !requireAimAtArrow;
@@ -49,5 +59,4 @@ public class DirectionArrow : BlockArrow
 
     public void SetRotation() => transform.localEulerAngles = new Vector3(dir.z*90f-dir.y*90f+Mathf.Abs(dir.y*90f),0,-dir.x*90f);
 
-    public Vector3 ForwardDirection => dir;
 }

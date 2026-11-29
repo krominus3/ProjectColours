@@ -354,6 +354,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveBlock
   coloredBlock: {fileID: 4805934473810986165}
+  blue: {fileID: 2142846005361041334}
 --- !u!1 &1864579588093072588
 GameObject:
   m_ObjectHideFlags: 0

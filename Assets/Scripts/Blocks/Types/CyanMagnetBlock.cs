@@ -79,7 +79,7 @@ public class CyanMagnetBlock : MonoBehaviour
         if (lineRenderer != null) lineRenderer.enabled = active;
         if (!active) return;
 
-        Vector3 dir = directionArrow.ForwardDirection;
+        Vector3 dir = BeamDirection;
         Vector3 origin = _root.position;
         Vector3 end = origin + dir * maxDistance;
 

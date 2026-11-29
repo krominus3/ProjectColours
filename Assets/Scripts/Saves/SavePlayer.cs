@@ -4,6 +4,8 @@ using UnityEngine;
 public class SavePlayer : MonoBehaviour
 {
     [SerializeField] private PlayerLinks playerLinks;
+    [SerializeField] private LensData[] lenses = new LensData[3];
+    [SerializeField] private BPlayerLensInput lensInput;
     private PlayerData playerData = new PlayerData();
     public PlayerData PlayerData => playerData;
 
@@ -33,9 +35,17 @@ public class SavePlayer : MonoBehaviour
         playerLinks.Movement.ResetVerticalVelocity();
         if(playerData.Has2Jump) playerLinks.Movement.AddExtraJump();
         if(playerData.HasDash) playerLinks.Dash.AddDash();
+        playerLinks.Inventory.ClearAll();
         foreach(var lens in playerData.Lenses)
         {
-            // playerLinks.Inventory._equipped.Add(lens);
+            playerLinks.Inventory.Equip(GetLens(lens));
         }
     }
+
+    private LensData GetLens(LensType type) => type switch
+    {
+        LensType.Red => lenses[0],
+        LensType.Green => lenses[1],
+        LensType.Blue => lenses[2],
+    };
 }
