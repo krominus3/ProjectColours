@@ -355,6 +355,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SaveBlock
   coloredBlock: {fileID: 4805934473810986165}
   blue: {fileID: 2142846005361041334}
+  yellow: {fileID: 6937900139189669683}
 --- !u!1 &1864579588093072588
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,13 +687,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45e1dbe847f2af24396bd2169e2c926b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SizeArrowGroup
-  isActive: 1
   outward: 1
   arrow: {fileID: 7510339406626922551}
   mesh: {fileID: 5744695835838002278}
   inOut:
   - {fileID: 2100000, guid: 16d269d3a56a01148bc0f0ffaa09afa2, type: 2}
   - {fileID: 2100000, guid: 49c326432c2000f48881ff6e746f9442, type: 2}
+  isActive: 1
 --- !u!33 &6062478477436372593
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -762,7 +763,7 @@ GameObject:
   - component: {fileID: 7455156939496433377}
   - component: {fileID: 6709369699014402320}
   - component: {fileID: 8004285445230937040}
-  - component: {fileID: 1219857298484399414}
+  - component: {fileID: 6937900139189669683}
   - component: {fileID: 2142846005361041334}
   m_Layer: 9
   m_Name: Trigger
@@ -846,7 +847,7 @@ MonoBehaviour:
   arrowGroup: {fileID: 6042722226073079232}
   isAttracting: 1
   lineRenderer: {fileID: 7030020199075398911}
---- !u!114 &1219857298484399414
+--- !u!114 &6937900139189669683
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -861,10 +862,12 @@ MonoBehaviour:
   moveSpeed: 5
   wallMask:
     serializedVersion: 2
-    m_Bits: 448
+    m_Bits: 4294967295
   pushDistance: 1
   inputBufferTime: 0.5
   arrow: {fileID: 6816174701978696080}
+  blueBlock: {fileID: 2142846005361041334}
+  saveBlock: {fileID: 8135704735208174219}
 --- !u!114 &2142846005361041334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -887,3 +890,4 @@ MonoBehaviour:
     m_Bits: 4294967295
   skin: 0.02
   touchTolerance: 0.05
+  saveBlock: {fileID: 8135704735208174219}

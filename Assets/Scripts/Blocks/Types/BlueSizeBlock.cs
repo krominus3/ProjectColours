@@ -38,6 +38,9 @@ public class BlueSizeBlock : MonoBehaviour
     [SerializeField] private float skin = 0.02f;
     [Tooltip("Допустимое касание стеной при уменьшении (для определения).")]
     [SerializeField] private float touchTolerance = 0.05f;
+    
+    [Header("Ссылки")]
+    [SerializeField] private SaveBlock saveBlock;
 
     private ColoredBlock _block;
     private Transform _root;
@@ -73,16 +76,20 @@ public class BlueSizeBlock : MonoBehaviour
             arrowGroup = _root.GetComponentInChildren<SizeArrowGroup>(true);
 
         SaveBaseTransform();
+
+        saveBlock.onLoad += OnLoad;
     }
 
     private void OnEnable()
     {
         if (arrowGroup != null) arrowGroup.Changed += OnArrowModeChanged;
+        saveBlock.onLoad += OnLoad;
     }
 
     private void OnDisable()
     {
         if (arrowGroup != null) arrowGroup.Changed -= OnArrowModeChanged;
+        saveBlock.onLoad -= OnLoad;
     }
 
     // Вызов при переключении стрелки. Пересчитываем при смене режима;
@@ -304,5 +311,12 @@ public class BlueSizeBlock : MonoBehaviour
             best = Mathf.Min(best, Mathf.Max(0f, _hitBuf[i].distance - skin));
         }
         return best;
+    }
+
+    private void OnLoad(Vector3 target, bool isMoving, Vector3 scale, Vector3 dir)
+    {
+        _baseScale = scale;
+        _baseScale = _root.localScale;
+        _modified = true;
     }
 }

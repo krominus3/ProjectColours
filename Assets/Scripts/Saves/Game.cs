@@ -25,7 +25,6 @@ public class Game : MonoBehaviour
         }
     }
 
-
     public AllSavedData Save => gameSave;
 
     private void Awake() => Instance = this;

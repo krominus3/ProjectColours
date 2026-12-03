@@ -1,10 +1,12 @@
+using System;
+using NUnit.Framework;
 using UnityEngine;
 
 public class YellowMovingBlock : MonoBehaviour
 {
     [Header("Параметры движения")]
     [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private LayerMask wallMask = ~0;
+    [SerializeField] private LayerMask wallMask;
 
     [Header("Параметры толкания (если нет стрелки)")]
     [SerializeField] private float pushDistance = 1f;
@@ -13,6 +15,10 @@ public class YellowMovingBlock : MonoBehaviour
     [Header("Стрелка")]
     [Tooltip("Стрелка на блоке (DirectionArrow).")]
     [SerializeField] private DirectionArrow arrow;
+    
+    [Header("Ссылки")]
+    [SerializeField] private BlueSizeBlock blueBlock;
+    [SerializeField] private SaveBlock saveBlock;
 
     private ColoredBlock _block;
     private Transform _rootObject;
@@ -31,21 +37,29 @@ public class YellowMovingBlock : MonoBehaviour
 
     private bool IsYellow => _block == null || _block.currentColor == LensType.Yellow;
 
+    public Vector3 _TargetPosition => _targetPosition;
+    public bool _IsMoving => _isMoving;
+
     private void Awake()
     {
+        wallMask = ~LayerMask.GetMask("Ignore Raycast");
+
         _block = GetComponentInParent<ColoredBlock>();
         _rootObject = _block != null ? _block.transform : transform;
         _targetPosition = _rootObject.position;
+        saveBlock.onLoad += OnLoad;
     }
 
     private void OnEnable()
     {
         if (arrow != null) arrow.Interacted += OnArrowInteracted;
+        saveBlock.onLoad += OnLoad;
     }
 
     private void OnDisable()
     {
         if (arrow != null) arrow.Interacted -= OnArrowInteracted;
+        saveBlock.onLoad -= OnLoad;
     }
 
     // Стрелка поворачивается игроком. Обработчик мы получаем после того, как
@@ -124,9 +138,9 @@ public class YellowMovingBlock : MonoBehaviour
 
         if (_isMoving)
         {
-            _bufferedDirection = snapDir;
-            _hasBufferedInput = true;
-            _bufferTimer = inputBufferTime;
+            // _bufferedDirection = snapDir;
+            // _hasBufferedInput = true;
+            // _bufferTimer = inputBufferTime;
         }
         else
         {
@@ -138,6 +152,7 @@ public class YellowMovingBlock : MonoBehaviour
     {
         _moveDirection = direction;
         _targetPosition = _rootObject.position + _moveDirection * pushDistance;
+        _targetPosition = RoundVector.RoundVector3(_targetPosition,0.5f);
         _isMoving = true;
     }
 
@@ -145,15 +160,15 @@ public class YellowMovingBlock : MonoBehaviour
     {
         Vector3 halfExtents = _rootObject.localScale / 2f;
         halfExtents *= 0.95f;
-        float castDistance = moveSpeed * Time.deltaTime + 0.05f;
+        float castDistance = moveSpeed * Time.deltaTime + 0.005f;
 
-        if (Physics.BoxCast(_rootObject.position, halfExtents, _moveDirection, out RaycastHit hit, _rootObject.rotation, Mathf.Max(castDistance, 0.1f), wallMask))
+        if (Physics.BoxCast(_rootObject.position, halfExtents, _moveDirection, out RaycastHit hit, _rootObject.rotation, Mathf.Max(castDistance, 0.01f), wallMask))
         {
             _isMoving = false;
-            _targetPosition = _rootObject.position;
+            _targetPosition = RoundVector.RoundVector3(_rootObject.position,0.5f);
 
             // Важно: сохраняем базовые параметры для BlueSizeBlock
-            var blueBlock = GetComponent<BlueSizeBlock>();
+            // var blueBlock = GetComponent<BlueSizeBlock>();
             if (blueBlock != null) blueBlock.SaveBaseTransform();
             return;
         }
@@ -166,13 +181,13 @@ public class YellowMovingBlock : MonoBehaviour
         {
             _rootObject.position = Vector3.MoveTowards(_rootObject.position, _targetPosition, moveSpeed * Time.deltaTime);
 
-            if (Vector3.Distance(_rootObject.position, _targetPosition) < 0.01f)
+            if (Vector3.Distance(_rootObject.position, _targetPosition) < 0.05f)
             {
                 _rootObject.position = _targetPosition;
                 _isMoving = false;
 
                 // Важно: сохраняем новую позицию для BlueSizeBlock
-                var blueBlock = GetComponent<BlueSizeBlock>();
+                // var blueBlock = GetComponent<BlueSizeBlock>();
                 if (blueBlock != null) blueBlock.SaveBaseTransform();
             }
         }
@@ -209,5 +224,12 @@ public class YellowMovingBlock : MonoBehaviour
         // Если не падаем, цель = текущая позиция (иначе блок будет падать,
         // разрываясь от «прыжка»; см. Update)
         _targetPosition = _rootObject.position;
+    }
+
+    private void OnLoad(Vector3 target, bool isMoving, Vector3 scale, Vector3 dir)
+    {
+        _isMoving = isMoving;
+        _targetPosition = target;
+        _moveDirection = dir;
     }
 }

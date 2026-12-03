@@ -68,6 +68,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 2573c3f25c34d924fa537bc459227ee3, type: 2}
+    - target: {fileID: 2142846005361041334, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
+      propertyPath: wallMask.m_Bits
+      value: 951
+      objectReference: {fileID: 0}
+    - target: {fileID: 2142846005361041334, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
+      propertyPath: maxGrowMultiplier
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4805934473810986165, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
       propertyPath: baseColor
       value: 3
