@@ -13,7 +13,7 @@ public class YellowMovingBlock : MonoBehaviour
     [SerializeField] private float inputBufferTime = 0.5f;
     [Tooltip("Включено: если до препятствия меньше pushDistance, блок вообще не двигается. "
              + "Выключено: он проедет, сколько есть места, и встанет вплотную.")]
-    [SerializeField] private bool pushOnlyFullDistance = true;
+    [SerializeField] private bool pushOnlyFullDistance = false;
 
     [Header("Стрелка")]
     [Tooltip("Стрелка на блоке (DirectionArrow).")]
@@ -51,6 +51,9 @@ public class YellowMovingBlock : MonoBehaviour
         _rootObject = _block != null ? _block.transform : transform;
         _targetPosition = _rootObject.position;
         saveBlock.onLoad += OnLoad;
+
+        // Пока жёлтый блок едет, стрелку менять нельзя. Когда он не жёлтый или стоит, она вращается свободно.
+        if (arrow != null) arrow.InteractionBlocked = () => IsYellow && _isMoving;
     }
 
     private void OnEnable()
@@ -157,7 +160,7 @@ public class YellowMovingBlock : MonoBehaviour
     private void ExecutePush(Vector3 direction)
     {
         float free = FreeDistance(direction, pushDistance);
-        //погрешность равна 0.001f можно убрать для идеальности или сделать еще меньше (не стоит)
+
         if (pushOnlyFullDistance && free < pushDistance - 0.001f) return;
         if (free < MinPushTravel) return; // упёрлись, двигаться некуда
 
