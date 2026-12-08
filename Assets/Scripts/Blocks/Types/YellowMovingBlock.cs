@@ -58,38 +58,29 @@ public class YellowMovingBlock : MonoBehaviour
 
     private void OnEnable()
     {
-        if (arrow != null) arrow.Interacted += OnArrowInteracted;
         saveBlock.onLoad += OnLoad;
     }
 
     private void OnDisable()
     {
-        if (arrow != null) arrow.Interacted -= OnArrowInteracted;
         saveBlock.onLoad -= OnLoad;
-    }
-
-    // Стрелка поворачивается игроком. Обработчик мы получаем после того, как
-    // поворот уже произошёл, поэтому здесь мы не двигаем блок;
-    // сама логика вращения находится в Update.
-    private void OnArrowInteracted(BlockArrow _)
-    {
-        if (!hasArrow || !IsYellow || _moveDirection == arrow.ForwardDirection) return;
-
-        _moveDirection = arrow.ForwardDirection;
-        // _targetPosition = _rootObject.position + _moveDirection * 100f;
-        _isMoving = true;
     }
 
     private void Update()
     {
         if (!IsYellow) return;
 
-        // Если стрелка есть, блок всегда движется в её направлении
         if (hasArrow)
         {
-            if (!_isMoving && _targetPosition == _rootObject.position)
+            Vector3 arrowDir = arrow.ForwardDirection;
+
+            if (_isMoving)
             {
-                _moveDirection = arrow.ForwardDirection;
+                _moveDirection = arrowDir;
+            }
+            else if (FreeDistance(arrowDir, RestartCheckDistance) > MinPushTravel)
+            {
+                _moveDirection = arrowDir;
                 _isMoving = true;
             }
         }
@@ -125,7 +116,7 @@ public class YellowMovingBlock : MonoBehaviour
     public void Interact(Vector3 playerLookDirection, Vector3 hitPoint)
     {
         // Если стрелка есть: она сама поворачивается на 90°, после чего
-        // вызывается Interacted (см. OnArrowInteracted).
+        // вызывается Interacted. Блок подхватит новое направление в Update.
         if (hasArrow)
         {
             if (arrow.AcceptsAnyPartOfBlock) arrow.Interact(hitPoint);
@@ -154,9 +145,6 @@ public class YellowMovingBlock : MonoBehaviour
         }
     }
 
-    // Толкание без стрелки: цель = текущая позиция + ровно pushDistance в выбранную сторону.
-    // Никакого округления по сетке: блоки в сценах стоят не на сетке, и округление давало сдвиг 0.87–1.12 вместо 1.
-    // Свободное место проверяем заранее, так что блок не останавливается «чуть-чуть не доехав».
     private void ExecutePush(Vector3 direction)
     {
         float free = FreeDistance(direction, pushDistance);
@@ -171,12 +159,9 @@ public class YellowMovingBlock : MonoBehaviour
 
     private const float PushSkin = 0.02f;
     private const float MinPushTravel = 0.01f;
+    private const float RestartCheckDistance = 0.05f; // сколько места должно быть, чтобы стоящий блок со стрелкой тронулся
     private readonly RaycastHit[] _castHits = new RaycastHit[16];
 
-    /// <summary>
-    /// Сколько блок может пройти по direction (не больше maxDistance), пока не упрётся в твёрдое препятствие.
-    /// Триггеры (большие Trigger соседних блоков, коллайдеры стрелок и т.п.) и свои коллайдеры не считаются.
-    /// </summary>
     private float FreeDistance(Vector3 direction, float maxDistance)
     {
         // Бокс чуть меньше блока, чтобы боковые касания (соседний блок, пол) не считались препятствием
@@ -236,46 +221,24 @@ public class YellowMovingBlock : MonoBehaviour
 
     private void MoveBlock()
     {
-        // Толкание без стрелки: движение ровно на pushDistance (см. MovePush)
-        if (!hasArrow)
+        if (hasArrow) MoveWithArrow();
+        else MovePush();
+    }
+
+    // Движение со стрелкой: едем по направлению стрелки, пока не упрёмся в твёрдое препятствие
+    private void MoveWithArrow()
+    {
+        float step = moveSpeed * Time.deltaTime;
+
+        float free = FreeDistance(_moveDirection, step);
+        if (free < step - 0.0005f)
         {
-            MovePush();
+            _rootObject.position += _moveDirection * free; // встаём вплотную к препятствию
+            FinishPush();
             return;
         }
 
-        Vector3 halfExtents = _rootObject.localScale / 2f;
-        halfExtents *= 0.95f;
-        float castDistance = moveSpeed * Time.deltaTime + 0.005f;
-
-        if (Physics.BoxCast(_rootObject.position, halfExtents, _moveDirection, out RaycastHit hit, _rootObject.rotation, Mathf.Max(castDistance, 0.01f), wallMask))
-        {
-            _isMoving = false;
-            _targetPosition = RoundVector.RoundVector3(_rootObject.position, 0.5f);
-
-            // Важно: сохраняем базовые параметры для BlueSizeBlock
-            // var blueBlock = GetComponent<BlueSizeBlock>();
-            if (blueBlock != null) blueBlock.SaveBaseTransform();
-            return;
-        }
-
-        if (hasArrow)
-        {
-            _rootObject.position += _moveDirection * moveSpeed * Time.deltaTime;
-        }
-        else
-        {
-            _rootObject.position = Vector3.MoveTowards(_rootObject.position, _targetPosition, moveSpeed * Time.deltaTime);
-
-            if (Vector3.Distance(_rootObject.position, _targetPosition) < 0.05f)
-            {
-                _rootObject.position = _targetPosition;
-                _isMoving = false;
-
-                // Важно: сохраняем новую позицию для BlueSizeBlock
-                // var blueBlock = GetComponent<BlueSizeBlock>();
-                if (blueBlock != null) blueBlock.SaveBaseTransform();
-            }
-        }
+        _rootObject.position += _moveDirection * step;
     }
 
     private const float GroundSkin = 0.02f;
