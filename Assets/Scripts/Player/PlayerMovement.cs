@@ -27,6 +27,10 @@ public class PlayerMovement : MonoBehaviour
     // Счётчик дополнительных прыжков
     private bool _extraJump = false;
 
+    // Время последней траты двойного прыжка. Общее для игрока: блоки, стоящие рядом,
+    // не могут выдавать прыжок «по очереди» в обход задержки.
+    public float LastExtraJumpUseTime { get; private set; } = -999f;
+
     public bool _ExtraJump
     {
         get => _extraJump;
@@ -128,7 +132,8 @@ public class PlayerMovement : MonoBehaviour
         {
             // Дополнительный прыжок (зелёный блок)
             _ExtraJump = false;
-            
+            LastExtraJumpUseTime = Time.time;
+
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
     }
@@ -139,7 +144,7 @@ public class PlayerMovement : MonoBehaviour
         _ExtraJump = true;
     }
 
-    public void IsOnGreen(bool var) => onGreen = var; 
+    public void IsOnGreen(bool var) => onGreen = var;
 
     public void ResetVerticalVelocity()
     {
