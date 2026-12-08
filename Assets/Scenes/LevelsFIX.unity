@@ -2197,6 +2197,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 819949249}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &830679386 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7104670243785605313, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+  m_PrefabInstance: {fileID: 1832339824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ea994599713ed44bb2c04dcff93672, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlueSizeBlock
 --- !u!1 &881244816
 GameObject:
   m_ObjectHideFlags: 0
@@ -3212,11 +3223,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 182051977062696433, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 182051977062696433, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 182051977062696433, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: m_LocalRotation.z
@@ -3226,13 +3237,17 @@ PrefabInstance:
       propertyPath: isActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2264307361378291780, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+      propertyPath: wallMask.m_Bits
+      value: 449
+      objectReference: {fileID: 0}
     - target: {fileID: 2428524457149097703, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: dir.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2428524457149097703, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: dir.y
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2428524457149097703, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: update
@@ -5185,6 +5200,26 @@ PrefabInstance:
       propertyPath: isActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2264307361378291780, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+      propertyPath: arrow
+      value: 
+      objectReference: {fileID: 1921779469}
+    - target: {fileID: 2264307361378291780, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+      propertyPath: blueBlock
+      value: 
+      objectReference: {fileID: 830679386}
+    - target: {fileID: 2264307361378291780, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+      propertyPath: saveBlock
+      value: 
+      objectReference: {fileID: 1832339826}
+    - target: {fileID: 2264307361378291780, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+      propertyPath: wallMask.m_Bits
+      value: 449
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264307361378291780, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+      propertyPath: pushOnlyFullDistance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2428524457149097703, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
       propertyPath: isActive
       value: 0
@@ -5278,6 +5313,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abec00150a2fda944b966a1e33a1a3a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveBlock
+--- !u!114 &1921779469 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2428524457149097703, guid: d729342e5869a8f47be4b3150a68cd58, type: 3}
+  m_PrefabInstance: {fileID: 1832339824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3582bf5356cd4ac44a062abc516395ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DirectionArrow
 --- !u!1 &1936983176
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,11 +11,14 @@ public class YellowMovingBlock : MonoBehaviour
     [Header("Параметры толкания (если нет стрелки)")]
     [SerializeField] private float pushDistance = 1f;
     [SerializeField] private float inputBufferTime = 0.5f;
+    [Tooltip("Включено: если до препятствия меньше pushDistance, блок вообще не двигается. "
+             + "Выключено: он проедет, сколько есть места, и встанет вплотную.")]
+    [SerializeField] private bool pushOnlyFullDistance = true;
 
     [Header("Стрелка")]
     [Tooltip("Стрелка на блоке (DirectionArrow).")]
     [SerializeField] private DirectionArrow arrow;
-    
+
     [Header("Ссылки")]
     [SerializeField] private BlueSizeBlock blueBlock;
     [SerializeField] private SaveBlock saveBlock;
@@ -148,16 +151,95 @@ public class YellowMovingBlock : MonoBehaviour
         }
     }
 
+    // Толкание без стрелки: цель = текущая позиция + ровно pushDistance в выбранную сторону.
+    // Никакого округления по сетке: блоки в сценах стоят не на сетке, и округление давало сдвиг 0.87–1.12 вместо 1.
+    // Свободное место проверяем заранее, так что блок не останавливается «чуть-чуть не доехав».
     private void ExecutePush(Vector3 direction)
     {
+        float free = FreeDistance(direction, pushDistance);
+        //погрешность равна 0.001f можно убрать для идеальности или сделать еще меньше (не стоит)
+        if (pushOnlyFullDistance && free < pushDistance - 0.001f) return;
+        if (free < MinPushTravel) return; // упёрлись, двигаться некуда
+
         _moveDirection = direction;
-        _targetPosition = _rootObject.position + _moveDirection * pushDistance;
-        _targetPosition = RoundVector.RoundVector3(_targetPosition,0.5f);
+        _targetPosition = _rootObject.position + _moveDirection * free;
         _isMoving = true;
+    }
+
+    private const float PushSkin = 0.02f;
+    private const float MinPushTravel = 0.01f;
+    private readonly RaycastHit[] _castHits = new RaycastHit[16];
+
+    /// <summary>
+    /// Сколько блок может пройти по direction (не больше maxDistance), пока не упрётся в твёрдое препятствие.
+    /// Триггеры (большие Trigger соседних блоков, коллайдеры стрелок и т.п.) и свои коллайдеры не считаются.
+    /// </summary>
+    private float FreeDistance(Vector3 direction, float maxDistance)
+    {
+        // Бокс чуть меньше блока, чтобы боковые касания (соседний блок, пол) не считались препятствием
+        Vector3 half = Vector3.Max(_rootObject.localScale * 0.5f - Vector3.one * PushSkin, Vector3.one * 0.01f);
+
+        int count = Physics.BoxCastNonAlloc(_rootObject.position, half, direction, _castHits, _rootObject.rotation,
+                                            maxDistance + PushSkin, wallMask, QueryTriggerInteraction.Ignore);
+
+        float free = maxDistance;
+        for (int i = 0; i < count; i++)
+        {
+            if (_castHits[i].collider.transform.IsChildOf(_rootObject)) continue;
+            // бокс меньше блока на PushSkin, поэтому вычитаем его: блок встанет вплотную
+            free = Mathf.Min(free, Mathf.Max(0f, _castHits[i].distance - PushSkin));
+        }
+        return free;
+    }
+
+    // Движение к цели при толкании (без стрелки). Идёт строго до _targetPosition.
+    private void MovePush()
+    {
+        float remaining = Vector3.Distance(_rootObject.position, _targetPosition);
+        if (remaining <= 0.0005f)
+        {
+            FinishPush();
+            return;
+        }
+
+        float step = Mathf.Min(moveSpeed * Time.deltaTime, remaining);
+
+        // Проверяем только отрезок этого кадра: так динамическое препятствие (игрок) останавливает блок,
+        // а стена, к которой блок едет вплотную, не обрывает движение за несколько сантиметров до цели
+        float free = FreeDistance(_moveDirection, step);
+        if (free < step - 0.0005f)
+        {
+            _rootObject.position += _moveDirection * free;
+            FinishPush();
+            return;
+        }
+
+        _rootObject.position = Vector3.MoveTowards(_rootObject.position, _targetPosition, step);
+        if (Vector3.Distance(_rootObject.position, _targetPosition) <= 0.0005f)
+        {
+            _rootObject.position = _targetPosition;
+            FinishPush();
+        }
+    }
+
+    private void FinishPush()
+    {
+        _isMoving = false;
+        _targetPosition = _rootObject.position;
+
+        // Важно: сохраняем новую позицию для BlueSizeBlock
+        if (blueBlock != null) blueBlock.SaveBaseTransform();
     }
 
     private void MoveBlock()
     {
+        // Толкание без стрелки: движение ровно на pushDistance (см. MovePush)
+        if (!hasArrow)
+        {
+            MovePush();
+            return;
+        }
+
         Vector3 halfExtents = _rootObject.localScale / 2f;
         halfExtents *= 0.95f;
         float castDistance = moveSpeed * Time.deltaTime + 0.005f;
@@ -165,7 +247,7 @@ public class YellowMovingBlock : MonoBehaviour
         if (Physics.BoxCast(_rootObject.position, halfExtents, _moveDirection, out RaycastHit hit, _rootObject.rotation, Mathf.Max(castDistance, 0.01f), wallMask))
         {
             _isMoving = false;
-            _targetPosition = RoundVector.RoundVector3(_rootObject.position,0.5f);
+            _targetPosition = RoundVector.RoundVector3(_rootObject.position, 0.5f);
 
             // Важно: сохраняем базовые параметры для BlueSizeBlock
             // var blueBlock = GetComponent<BlueSizeBlock>();
