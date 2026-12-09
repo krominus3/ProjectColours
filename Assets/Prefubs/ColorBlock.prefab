@@ -338,7 +338,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 1
-  m_Interpolate: 1
+  m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!114 &8135704735208174219
@@ -823,6 +823,8 @@ MonoBehaviour:
   hasDoubleJump: 1
   hasDash: 1
   hasMagnet: 1
+  doubleJumpRegrantDelay: 0.75
+  dashRegrantDelay: 0.75
 --- !u!114 &8004285445230937040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -865,6 +867,7 @@ MonoBehaviour:
     m_Bits: 4294967295
   pushDistance: 1
   inputBufferTime: 0.5
+  pushOnlyFullDistance: 0
   arrow: {fileID: 6816174701978696080}
   blueBlock: {fileID: 2142846005361041334}
   saveBlock: {fileID: 8135704735208174219}

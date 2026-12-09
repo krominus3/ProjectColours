@@ -50,6 +50,11 @@ public class YellowMovingBlock : MonoBehaviour
         _block = GetComponentInParent<ColoredBlock>();
         _rootObject = _block != null ? _block.transform : transform;
         _targetPosition = _rootObject.position;
+
+        // Блок двигается через transform в Update, поэтому интерполяция Rigidbody только мешает:
+        // она перезаписывает transform и портит расчёт сдвига для MovingPlatform (игрок «едет» на блоке).
+        var rb = _rootObject.GetComponent<Rigidbody>();
+        if (rb != null) rb.interpolation = RigidbodyInterpolation.None;
         saveBlock.onLoad += OnLoad;
 
         // Пока жёлтый блок едет, стрелку менять нельзя. Когда он не жёлтый или стоит, она вращается свободно.
@@ -70,6 +75,10 @@ public class YellowMovingBlock : MonoBehaviour
     {
         if (!IsYellow) return;
 
+        // Если стрелка есть, жёлтый блок всегда едет туда, куда она смотрит.
+        // Направление берём из стрелки каждый кадр: так блок, ставший жёлтым, сразу поедет в новую сторону
+        // (стрелку могли повернуть, пока он не был жёлтым), а остановившийся у препятствия
+        // сам тронется, как только появится место.
         if (hasArrow)
         {
             Vector3 arrowDir = arrow.ForwardDirection;
@@ -78,7 +87,7 @@ public class YellowMovingBlock : MonoBehaviour
             {
                 _moveDirection = arrowDir;
             }
-            else if (FreeDistance(arrowDir, RestartCheckDistance) > MinPushTravel)
+            else if (ClearDistance(arrowDir, RestartCheckDistance) > MinPushTravel)
             {
                 _moveDirection = arrowDir;
                 _isMoving = true;
@@ -145,9 +154,12 @@ public class YellowMovingBlock : MonoBehaviour
         }
     }
 
+    // Толкание без стрелки: цель = текущая позиция + ровно pushDistance в выбранную сторону.
+    // Никакого округления по сетке: блоки в сценах стоят не на сетке, и округление давало сдвиг 0.87–1.12 вместо 1.
+    // Свободное место проверяем заранее, так что блок не останавливается «чуть-чуть не доехав».
     private void ExecutePush(Vector3 direction)
     {
-        float free = FreeDistance(direction, pushDistance);
+        float free = ClearDistance(direction, pushDistance);
 
         if (pushOnlyFullDistance && free < pushDistance - 0.001f) return;
         if (free < MinPushTravel) return; // упёрлись, двигаться некуда
@@ -159,53 +171,181 @@ public class YellowMovingBlock : MonoBehaviour
 
     private const float PushSkin = 0.02f;
     private const float MinPushTravel = 0.01f;
+    private const float PlayerGap = 0.05f; // зазор между блоком и игроком: вплотную CharacterController с крошечным skinWidth «залипает»
     private const float RestartCheckDistance = 0.05f; // сколько места должно быть, чтобы стоящий блок со стрелкой тронулся
     private readonly RaycastHit[] _castHits = new RaycastHit[16];
 
+    /// <summary>
+    /// Сколько блок может пройти по direction (не больше maxDistance), пока не упрётся в твёрдое препятствие.
+    /// Триггеры (большие Trigger соседних блоков, коллайдеры стрелок и т.п.) и свои коллайдеры не считаются.
+    /// </summary>
     private float FreeDistance(Vector3 direction, float maxDistance)
     {
         // Бокс чуть меньше блока, чтобы боковые касания (соседний блок, пол) не считались препятствием
         Vector3 half = Vector3.Max(_rootObject.localScale * 0.5f - Vector3.one * PushSkin, Vector3.one * 0.01f);
 
         int count = Physics.BoxCastNonAlloc(_rootObject.position, half, direction, _castHits, _rootObject.rotation,
-                                            maxDistance + PushSkin, wallMask, QueryTriggerInteraction.Ignore);
+                                            maxDistance + PushSkin + PlayerGap, wallMask, QueryTriggerInteraction.Ignore);
 
         float free = maxDistance;
         for (int i = 0; i < count; i++)
         {
             if (_castHits[i].collider.transform.IsChildOf(_rootObject)) continue;
-            // бокс меньше блока на PushSkin, поэтому вычитаем его: блок встанет вплотную
-            free = Mathf.Min(free, Mathf.Max(0f, _castHits[i].distance - PushSkin));
+            // бокс меньше блока на PushSkin, поэтому вычитаем его: к стене блок встанет вплотную,
+            // а от игрока остановится с небольшим зазором
+            float gap = _castHits[i].collider is CharacterController ? PlayerGap : 0f;
+            free = Mathf.Min(free, Mathf.Max(0f, _castHits[i].distance - PushSkin - gap));
         }
         return free;
+    }
+
+    /// <summary>
+    /// Один шаг движения блока. Возвращает, на сколько блок реально сдвинулся (0 — двигаться нельзя).
+    /// Блок никогда не заходит в игрока: ни в стену, ни в пол, ни в потолок его не затолкнуть.
+    /// </summary>
+    private float TryStep(Vector3 direction, float step)
+    {
+        // Физика обновляет позиции объектов, сдвинутых через transform, только раз в физический кадр.
+        // Синхронизируем, чтобы блок видел актуальные стены и другие блоки.
+        Physics.SyncTransforms();
+
+        float move = ClearDistance(direction, step);
+
+        if (move > 0f)
+        {
+            _rootObject.position += direction * move;
+            Physics.SyncTransforms(); // CharacterController сразу должен видеть новое положение блока
+        }
+        return move;
+    }
+
+    /// <summary>
+    /// Сколько блок может пройти по direction (не больше maxDistance): учитывает и стены (физические запросы),
+    /// и игрока (прямой геометрический расчёт, см. ClampByPlayer).
+    /// </summary>
+    private float ClearDistance(Vector3 direction, float maxDistance)
+    {
+        float free = FreeDistance(direction, maxDistance);
+        return free > 0f ? ClampByPlayer(direction, free) : 0f;
+    }
+
+    // ---------- Защита игрока ----------
+    // Игрок (CharacterController) не умеет сам отходить от движущегося блока: если блок зашёл в его капсулу,
+    // при следующем движении игрока физика «выплёвывает» его в произвольную сторону (через стену, пол, потолок).
+    // Поэтому положение игрока берём напрямую из его CharacterController (оно всегда актуально, в отличие
+    // от физических запросов) и не даём блоку войти в капсулу.
+
+    private CharacterController _playerController;
+    private bool _playerSearched;
+
+    private bool TryGetPlayerCapsule(out Vector3 top, out Vector3 bottom, out float radius)
+    {
+        top = bottom = Vector3.zero;
+        radius = 0f;
+
+        if (_playerController == null && !_playerSearched)
+        {
+            _playerSearched = true;
+            var movement = FindFirstObjectByType<PlayerMovement>();
+            if (movement != null) _playerController = movement.GetComponent<CharacterController>();
+        }
+        if (_playerController == null || !_playerController.enabled) return false;
+
+        Transform t = _playerController.transform;
+        Vector3 scale = t.lossyScale;
+        radius = _playerController.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+        float height = Mathf.Max(_playerController.height * Mathf.Abs(scale.y), radius * 2f);
+
+        Vector3 center = t.TransformPoint(_playerController.center);
+        float halfSegment = height * 0.5f - radius;
+        top = center + Vector3.up * halfSegment;
+        bottom = center - Vector3.up * halfSegment;
+        return true;
+    }
+
+    // Пересекается ли блок, стоящий в точке boxCenter, с капсулой игрока
+    private bool BoxOverlapsPlayer(Vector3 boxCenter)
+    {
+        if (!TryGetPlayerCapsule(out Vector3 top, out Vector3 bottom, out float radius)) return false;
+
+        // Бокс чуть меньше блока: игрок, стоящий на блоке или прижатый сбоку, пересечением не считается
+        Vector3 half = Vector3.Max(_rootObject.localScale * 0.5f - Vector3.one * PushSkin, Vector3.one * 0.01f);
+
+        // Переводим ось капсулы в систему координат блока
+        Quaternion inverse = Quaternion.Inverse(_rootObject.rotation);
+        Vector3 a = inverse * (top - boxCenter);
+        Vector3 b = inverse * (bottom - boxCenter);
+
+        // Расстояние от точки оси до бокса выпукло по t, поэтому минимум находим тернарным поиском
+        float lo = 0f, hi = 1f;
+        for (int i = 0; i < 20; i++)
+        {
+            float m1 = lo + (hi - lo) / 3f;
+            float m2 = hi - (hi - lo) / 3f;
+            if (DistanceToBox(Vector3.Lerp(a, b, m1), half) < DistanceToBox(Vector3.Lerp(a, b, m2), half)) hi = m2;
+            else lo = m1;
+        }
+
+        return DistanceToBox(Vector3.Lerp(a, b, (lo + hi) * 0.5f), half) < radius;
+    }
+
+    private static float DistanceToBox(Vector3 p, Vector3 half)
+    {
+        float dx = Mathf.Max(Mathf.Abs(p.x) - half.x, 0f);
+        float dy = Mathf.Max(Mathf.Abs(p.y) - half.y, 0f);
+        float dz = Mathf.Max(Mathf.Abs(p.z) - half.z, 0f);
+        return Mathf.Sqrt(dx * dx + dy * dy + dz * dz);
+    }
+
+    /// <summary>
+    /// Ограничивает шаг так, чтобы блок не вошёл в игрока и остановился с зазором PlayerGap.
+    /// Зазор берётся только вперёд по движению, поэтому игрок, стоящий на блоке или сбоку от него,
+    /// блоку двигаться не мешает (блок спокойно возит игрока, как платформа).
+    /// </summary>
+    private float ClampByPlayer(Vector3 direction, float step)
+    {
+        float ahead = PlayerGap + PushSkin; // бокс уменьшен на PushSkin, возвращаем его в расчёт зазора
+        Vector3 pos = _rootObject.position;
+
+        if (!BoxOverlapsPlayer(pos + direction * (step + ahead))) return step;
+        if (BoxOverlapsPlayer(pos + direction * ahead)) return 0f; // уже впритык к игроку или внутри него
+
+        float lo = 0f, hi = step;
+        for (int i = 0; i < 10; i++)
+        {
+            float mid = (lo + hi) * 0.5f;
+            if (BoxOverlapsPlayer(pos + direction * (mid + ahead))) hi = mid;
+            else lo = mid;
+        }
+        return lo;
     }
 
     // Движение к цели при толкании (без стрелки). Идёт строго до _targetPosition.
     private void MovePush()
     {
-        float remaining = Vector3.Distance(_rootObject.position, _targetPosition);
+        Vector3 toTarget = _targetPosition - _rootObject.position;
+        float remaining = toTarget.magnitude;
         if (remaining <= 0.0005f)
         {
             FinishPush();
             return;
         }
 
+        Vector3 dir = toTarget / remaining;
         float step = Mathf.Min(moveSpeed * Time.deltaTime, remaining);
 
-        // Проверяем только отрезок этого кадра: так динамическое препятствие (игрок) останавливает блок,
-        // а стена, к которой блок едет вплотную, не обрывает движение за несколько сантиметров до цели
-        float free = FreeDistance(_moveDirection, step);
-        if (free < step - 0.0005f)
+        // Если шаг не удался целиком (упёрлись в стену, игрока и т.п.) — встаём на месте
+        float moved = TryStep(dir, step);
+        if (moved < step - 0.0005f)
         {
-            _rootObject.position += _moveDirection * free;
             FinishPush();
             return;
         }
 
-        _rootObject.position = Vector3.MoveTowards(_rootObject.position, _targetPosition, step);
         if (Vector3.Distance(_rootObject.position, _targetPosition) <= 0.0005f)
         {
             _rootObject.position = _targetPosition;
+            Physics.SyncTransforms();
             FinishPush();
         }
     }
@@ -225,20 +365,14 @@ public class YellowMovingBlock : MonoBehaviour
         else MovePush();
     }
 
-    // Движение со стрелкой: едем по направлению стрелки, пока не упрёмся в твёрдое препятствие
+    // Движение со стрелкой: едем по направлению стрелки, пока не упрёмся в препятствие
     private void MoveWithArrow()
     {
         float step = moveSpeed * Time.deltaTime;
 
-        float free = FreeDistance(_moveDirection, step);
-        if (free < step - 0.0005f)
-        {
-            _rootObject.position += _moveDirection * free; // встаём вплотную к препятствию
-            FinishPush();
-            return;
-        }
-
-        _rootObject.position += _moveDirection * step;
+        float moved = TryStep(_moveDirection, step);
+        if (moved < step - 0.0005f)
+            FinishPush(); // встали вплотную к препятствию
     }
 
     private const float GroundSkin = 0.02f;
@@ -248,6 +382,8 @@ public class YellowMovingBlock : MonoBehaviour
     {
         // На каждом кадре смещаемся вниз на deltaTime, чтобы не проваливаться
         float step = moveSpeed * Mathf.Min(Time.deltaTime, 0.05f);
+
+        Physics.SyncTransforms(); // игрок мог только что сместиться: блок не должен упасть на старое место
 
         // Ищем землю под нижней гранью блока, чтобы не проскочить
         Vector3 scale = _rootObject.localScale;
@@ -266,8 +402,13 @@ public class YellowMovingBlock : MonoBehaviour
             fall = Mathf.Min(fall, Mathf.Max(0f, _groundHits[i].distance - GroundSkin));
         }
 
+        if (fall > 0f) fall = ClampByPlayer(Vector3.down, fall);
+
         if (fall > 0.0005f)
+        {
             _rootObject.position += Vector3.down * fall;
+            Physics.SyncTransforms();
+        }
 
         // Если не падаем, цель = текущая позиция (иначе блок будет падать,
         // разрываясь от «прыжка»; см. Update)
