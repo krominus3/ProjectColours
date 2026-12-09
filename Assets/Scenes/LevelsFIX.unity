@@ -3787,6 +3787,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2844748139136127720, guid: d6d8b49ab062a1e41aa2dd342cf175af, type: 3}
+      propertyPath: field of view
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 2844748139136127720, guid: d6d8b49ab062a1e41aa2dd342cf175af, type: 3}
+      propertyPath: near clip plane
+      value: 0.03
+      objectReference: {fileID: 0}
     - target: {fileID: 3894877153758869516, guid: d6d8b49ab062a1e41aa2dd342cf175af, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

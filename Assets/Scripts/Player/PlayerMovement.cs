@@ -100,7 +100,12 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(move * speed * Time.deltaTime);
 
         velocity.y += gravity * Time.deltaTime;
-        controller.Move(velocity * Time.deltaTime);
+        CollisionFlags flags = controller.Move(velocity * Time.deltaTime);
+
+        // Упёрлись головой в потолок: гасим скорость вверх, иначе игрок «прилипает»
+        // к потолку, пока гравитация не съест всю накопленную скорость прыжка.
+        if ((flags & CollisionFlags.Above) != 0 && velocity.y > 0f)
+            velocity.y = 0f;
     }
 
     private void CheckForPlatform()
