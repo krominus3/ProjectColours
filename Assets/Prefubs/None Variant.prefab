@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4805934473810986165, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
       propertyPath: baseColor
-      value: 4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5359557573614340206, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
       propertyPath: m_LocalPosition.x

@@ -27,6 +27,10 @@ public class PlayerMovement : MonoBehaviour
     // Счётчик дополнительных прыжков
     private bool _extraJump = false;
 
+    // Время последней траты двойного прыжка. Общее для игрока: блоки, стоящие рядом,
+    // не могут выдавать прыжок «по очереди» в обход задержки.
+    public float LastExtraJumpUseTime { get; private set; } = -999f;
+
     public bool _ExtraJump
     {
         get => _extraJump;
@@ -96,7 +100,12 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(move * speed * Time.deltaTime);
 
         velocity.y += gravity * Time.deltaTime;
-        controller.Move(velocity * Time.deltaTime);
+        CollisionFlags flags = controller.Move(velocity * Time.deltaTime);
+
+        // Упёрлись головой в потолок: гасим скорость вверх, иначе игрок «прилипает»
+        // к потолку, пока гравитация не съест всю накопленную скорость прыжка.
+        if ((flags & CollisionFlags.Above) != 0 && velocity.y > 0f)
+            velocity.y = 0f;
     }
 
     private void CheckForPlatform()
@@ -128,7 +137,8 @@ public class PlayerMovement : MonoBehaviour
         {
             // Дополнительный прыжок (зелёный блок)
             _ExtraJump = false;
-            
+            LastExtraJumpUseTime = Time.time;
+
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
     }
@@ -139,7 +149,7 @@ public class PlayerMovement : MonoBehaviour
         _ExtraJump = true;
     }
 
-    public void IsOnGreen(bool var) => onGreen = var; 
+    public void IsOnGreen(bool var) => onGreen = var;
 
     public void ResetVerticalVelocity()
     {

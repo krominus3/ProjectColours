@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: dir.y
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 6937900139189669683, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
+      propertyPath: pushOnlyFullDistance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9053070508835412614, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
       propertyPath: m_LocalRotation.w
       value: -0.00000004371139

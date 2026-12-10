@@ -21,6 +21,15 @@ public class PlayerDash : MonoBehaviour
     private float _cooldownTimeLeft;
     private Vector3 _dashDirection;
 
+    // Деш забирается, когда игрок касается земли вне зоны пурпурного блока
+    private const float DashZoneWindow = 0.1f;  // как долго после последнего "я в зоне" считаем, что игрок ещё в ней
+    private const float GroundGrace = 0.2f;     // сразу после выдачи деша не забираем его (загрузка сохранения и т.п.)
+    private float _lastDashZoneTime = -999f;
+
+    /// <summary>Время последней траты деша. Общее для игрока, чтобы соседние блоки не обходили задержку.</summary>
+    public float LastDashUseTime { get; private set; } = -999f;
+    private float _groundGraceUntil;
+
     public bool _CanDash
     {
         get => _canDash;
@@ -32,8 +41,28 @@ public class PlayerDash : MonoBehaviour
     }
 
     public event Action<bool> OnDashAbilityChanged;
-    
+
     public bool HasDash => _CanDash;
+
+    /// <summary>
+    /// Вызывается пурпурным блоком каждый физический кадр, пока игрок внутри его зоны.
+    /// Пока игрок в зоне, касание земли деш не забирает.
+    /// </summary>
+    public void NotifyInDashZone()
+    {
+        _lastDashZoneTime = Time.time;
+    }
+
+    // Деш забирается, когда игрок коснулся земли и не находится в зоне пурпурного блока
+    private void RemoveDashOnGround()
+    {
+        if (!_canDash || _isDashing) return;
+        if (Time.time < _groundGraceUntil) return;
+        if (Time.time - _lastDashZoneTime <= DashZoneWindow) return;
+        if (!_controller.isGrounded) return;
+
+        RemoveDash();
+    }
 
     private void Awake()
     {
@@ -66,6 +95,8 @@ public class PlayerDash : MonoBehaviour
             }
         }
 
+        RemoveDashOnGround();
+
         if (_isDashing)
         {
             _dashTimeLeft -= Time.deltaTime;
@@ -96,6 +127,7 @@ public class PlayerDash : MonoBehaviour
         // 2. ��������� �����
         _isDashing = true;
         _CanDash = false;
+        LastDashUseTime = Time.time;
         _dashTimeLeft = dashDuration;
 
         // ��������� ����������� (���� ������� ������)
@@ -126,10 +158,11 @@ public class PlayerDash : MonoBehaviour
     public void AddDash()
     {
         _CanDash = true;
+        _groundGraceUntil = Time.time + GroundGrace;
         _cooldownTimeLeft = 0f; // ���������� ������� ��� ���������
         Debug.Log("[PlayerDash] ������� �����!");
     }
-    
+
     public void RemoveDash()
     {
         _CanDash = false;

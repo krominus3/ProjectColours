@@ -1,12 +1,6 @@
 using System;
 using UnityEngine;
 
-/// <summary>
-/// Основа всех стрелок на блоках: состояние, видимость и взаимодействие.
-/// Зона взаимодействия — коллайдер самой стрелки: куда игрок целится, ту стрелку и нажимает.
-/// Коллайдер масштабируется вместе с блоком, поэтому стрелки работают при любом размере блока.
-/// Конкретное поведение задают наследники (OnInteract) и владелец блока (событие Interacted).
-/// </summary>
 public abstract class BlockArrow : MonoBehaviour
 {
     [Header("Состояние")]
@@ -17,12 +11,9 @@ public abstract class BlockArrow : MonoBehaviour
     [Tooltip("Модель стрелки. Если не задана, при выключении стрелки отключается весь её объект.")]
     [SerializeField] protected Renderer visualObject;
 
-    /// <summary>Вызывается после того, как игрок нажал на стрелку.</summary>
+    // Вызывается после того, как игрок нажал на стрелку
     public event Action<BlockArrow> Interacted;
-
-    /// <summary>
-    /// true — стрелка реагирует и на взаимодействие с любой частью блока, а не только на прицеливание в неё.
-    /// </summary>
+    // true — стрелка реагирует и на взаимодействие с любой частью блока, а не только на прицеливание в неё
     public virtual bool AcceptsAnyPartOfBlock => false;
 
     protected virtual void Start()
@@ -34,7 +25,7 @@ public abstract class BlockArrow : MonoBehaviour
                              "Добавь BoxCollider (Is Trigger), чуть выступающий над гранью блока.", this);
     }
 
-    /// <summary>Включить или выключить стрелку (например, из переключателя).</summary>
+    //Включить или выключить стрелку (например, из переключателя)
     public void SetActive(bool state)
     {
         isActive = state;
@@ -55,10 +46,13 @@ public abstract class BlockArrow : MonoBehaviour
         }
     }
 
-    /// <summary>Нажатие игрока на стрелку.</summary>
+    public Func<bool> InteractionBlocked;
+
+    //Нажатие игрока на стрелку
     public void Interact(Vector3 hitPoint)
     {
         if (!isActive) return;
+        if (InteractionBlocked != null && InteractionBlocked()) return;
         OnInteract(hitPoint);
         Interacted?.Invoke(this);
     }
