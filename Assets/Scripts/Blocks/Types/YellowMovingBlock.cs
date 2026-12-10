@@ -35,6 +35,9 @@ public class YellowMovingBlock : MonoBehaviour
     private bool _hasBufferedInput = false;
     private float _bufferTimer = 0f;
 
+    private CharacterController _playerController;
+    private bool _playerSearched;
+
     // Проверка, есть ли активная стрелка
     private bool hasArrow => arrow != null && arrow.isActive;
 
@@ -235,8 +238,6 @@ public class YellowMovingBlock : MonoBehaviour
     // Поэтому положение игрока берём напрямую из его CharacterController (оно всегда актуально, в отличие
     // от физических запросов) и не даём блоку войти в капсулу.
 
-    private CharacterController _playerController;
-    private bool _playerSearched;
 
     private bool TryGetPlayerCapsule(out Vector3 top, out Vector3 bottom, out float radius)
     {
@@ -304,20 +305,53 @@ public class YellowMovingBlock : MonoBehaviour
     /// </summary>
     private float ClampByPlayer(Vector3 direction, float step)
     {
-        float ahead = PlayerGap + PushSkin; // бокс уменьшен на PushSkin, возвращаем его в расчёт зазора
+        float ahead = PlayerGap + PushSkin;
         Vector3 pos = _rootObject.position;
 
+        // На полный шаг блок до игрока не достаёт — двигаемся целиком
         if (!BoxOverlapsPlayer(pos + direction * (step + ahead))) return step;
-        if (BoxOverlapsPlayer(pos + direction * ahead)) return 0f; // уже впритык к игроку или внутри него
 
-        float lo = 0f, hi = step;
-        for (int i = 0; i < 10; i++)
+        // Ищем, на сколько блок успеет проехать до касания с игроком
+        float contact;
+        if (BoxOverlapsPlayer(pos + direction * ahead))
         {
-            float mid = (lo + hi) * 0.5f;
-            if (BoxOverlapsPlayer(pos + direction * (mid + ahead))) hi = mid;
-            else lo = mid;
+            contact = 0f; // уже впритык к игроку
         }
-        return lo;
+        else
+        {
+            float lo = 0f, hi = step;
+            for (int i = 0; i < 10; i++)
+            {
+                float mid = (lo + hi) * 0.5f;
+                if (BoxOverlapsPlayer(pos + direction * (mid + ahead))) hi = mid;
+                else lo = mid;
+            }
+            contact = lo;
+        }
+
+        // Пытаемся сдвинуть игрока на оставшееся расстояние.
+        // Если игрок упёрся в стену/потолок — блок едет только на столько, на сколько удалось сдвинуть.
+        float remaining = step - contact;
+        float pushed = TryMovePlayer(direction, remaining);
+        return contact + pushed;
+    }
+
+    /// <summary>
+    /// Пытается сдвинуть игрока на amount в direction через его CharacterController.
+    /// Возвращает фактический сдвиг вдоль direction (0, если игрок упёрся в стену/потолок).
+    /// </summary>
+    private float TryMovePlayer(Vector3 direction, float amount)
+    {
+        if (amount <= 0f) return 0f;
+        if (!TryGetPlayerCapsule(out _, out _, out _)) return 0f;
+
+        Vector3 before = _playerController.transform.position;
+        _playerController.Move(direction * amount);
+
+        // CharacterController при столкновении скользит — берём проекцию
+        // фактического сдвига на направление, чтобы блок не «уехал» дальше игрока.
+        float moved = Vector3.Dot(_playerController.transform.position - before, direction);
+        return Mathf.Clamp(moved, 0f, amount);
     }
 
     // Движение к цели при толкании (без стрелки). Идёт строго до _targetPosition.
