@@ -1,63 +1,51 @@
-using Unity.VisualScripting;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class SavePlayer : MonoBehaviour
 {
-    [SerializeField] private PlayerCameraControl cameraPivot;
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private PlayerDash playerDash;
-    [SerializeField] private LensInventory inventory;
-    [SerializeField] private GameSaver gameSaver;
-    private GameObject gameSaverObj;
+    [SerializeField] private PlayerLinks playerLinks;
+    [SerializeField] private LensData[] lenses = new LensData[3];
+    [SerializeField] private BPlayerLensInput lensInput;
+    private PlayerData playerData = new PlayerData();
+    public PlayerData PlayerData => playerData;
 
-    private void Awake() {
-        if(cameraPivot == null)
-            cameraPivot = FindAnyObjectByType<PlayerCameraControl>();
-        if(playerMovement == null)
-            playerMovement = transform.GetComponent<PlayerMovement>();
-        if(playerDash == null)
-            playerDash = transform.GetComponent<PlayerDash>();
-        if(inventory == null)
-            inventory = transform.GetComponent<LensInventory>();
+    private void Awake()
+    {
+        if(playerLinks == null) transform.GetComponent<PlayerLinks>();
     }
 
-    private void OnEnable()
+    public void SaveData()
     {
-        if (gameSaver == null)
+        playerData.Position = transform.position;
+        playerData.Rotation = transform.rotation;
+        playerData.CameraPitch = playerLinks.CameraControl._xRotation;
+        playerData.Has2Jump = playerLinks.Movement.HasExtraJump;
+        playerData.HasDash = playerLinks.Dash.HasDash;
+        playerData.Lenses = playerLinks.Inventory._equipped.Where(lens => lens != null).Select(lens => lens.type).ToList();
+    }
+
+    public void LoadData(PlayerData playerData)
+    {
+        playerLinks.CharacterController.enabled = false;
+        playerLinks.transform.position = playerData.Position;
+        playerLinks.transform.rotation = playerData.Rotation;
+        playerLinks.CameraControl._xRotation = playerData.CameraPitch;
+        playerLinks.CharacterController.enabled = true;
+        playerLinks.CharacterController.Move(Vector3.zero);
+        playerLinks.Movement.ResetVerticalVelocity();
+        if(playerData.Has2Jump) playerLinks.Movement.AddExtraJump();
+        if(playerData.HasDash) playerLinks.Dash.AddDash();
+        playerLinks.Inventory.ClearAll();
+        foreach(var lens in playerData.Lenses)
         {
-            gameSaverObj = transform.parent.gameObject;
-            while(gameSaverObj.name != "GameSaver")
-            {
-                if (gameSaverObj.transform.parent == null) break;
-                gameSaverObj = gameSaverObj.transform.parent.gameObject;
-            }
-            if (gameSaverObj != null) gameSaver = gameSaverObj.GetComponent<GameSaver>();
-            else return;
+            playerLinks.Inventory.Equip(GetLens(lens));
         }
-        gameSaver.SaveAction.action.started += save;
     }
 
-    private void OnDisable()
+    private LensData GetLens(LensType type) => type switch
     {
-        if (gameSaver == null) return;
-        gameSaver.SaveAction.action.started -= save;
-    }
-
-    private void save(InputAction.CallbackContext context)
-    {
-        gameSaver.playerData.Add(
-            new SavePlayerData
-            { 
-                id = gameObject, 
-                position = transform.position,
-                rotation = transform.rotation,
-                has2Jump = playerMovement._ExtraJump,
-                hasDash = playerDash._CanDash,
-                cameraPivot = cameraPivot,
-                cameraX = cameraPivot._xRotation,
-                lenses = inventory._equipped
-            }
-        );
-    }
+        LensType.Red => lenses[0],
+        LensType.Green => lenses[1],
+        LensType.Blue => lenses[2],
+    };
 }

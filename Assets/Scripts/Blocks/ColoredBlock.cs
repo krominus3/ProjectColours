@@ -12,9 +12,17 @@ public class ColoredBlock : MonoBehaviour
 
     [Header("РќР°СЃС‚СЂРѕР№РєРё")]
     public bool makePassable = true;
-    [SerializeField] private List<GameObject> disapearingComponents = new List<GameObject>();
+    // [SerializeField] private List<GameObject> disapearingComponents = new List<GameObject>();
+    // public List<GameObject> DisapearingComponents => disapearingComponents;
+    [SerializeField] private DirectionArrow directionArrow;
+    [SerializeField] private SizeArrowGroup sizeArrow;
+    [SerializeField] private GameObject trigger;
+    public DirectionArrow DirectionArrow => directionArrow;
+    public SizeArrowGroup SizeArrow => sizeArrow;
+    public GameObject Trigger => trigger;
 
     [SerializeField] private LensMixTable mixTable;
+
 
     private Collider _col;
     private Renderer _rend;
@@ -56,14 +64,18 @@ public class ColoredBlock : MonoBehaviour
             if (childCol != null) childCol.enabled = !isPassable;
             var childRend = _child.GetComponent<Renderer>();
             if (childRend != null) childRend.enabled = !isPassable;
-            if (disapearingComponents != null)
-            {
-                //скорей всего это очень сильно наргружает код, но пока не определимся с количеством внутренних компонентов это будет тут.
-                foreach (var dobj_ in disapearingComponents)
-                {
-                    dobj_.SetActive(!isPassable);
-                }
-            }
+            // if (disapearingComponents != null)
+            // {
+            //     // СЃРєРѕСЂРµР№ РІСЃРµРіРѕ СЌС‚Рѕ РѕС‡РµРЅСЊ СЃРёР»СЊРЅРѕ РЅР°РіСЂСѓР¶Р°РµС‚ РєРѕРґ, РЅРѕ РїРѕРєР° РЅРµ РѕРїСЂРµРґРµР»РёРјСЃСЏ СЃ РєРѕР»РёС‡РµСЃС‚РІРѕРј РІРЅСѓС‚СЂРµРЅРЅРёС… РєРѕРјРїРѕРЅРµРЅС‚РѕРІ Р±СѓРґРµС‚ С‚СѓС‚.
+            //     foreach (var dobj_ in disapearingComponents)
+            //     {
+            //         dobj_.SetActive(!isPassable);
+            //     }
+            // }
+            if (directionArrow != null)
+                directionArrow.gameObject.SetActive(!isPassable);
+            if (sizeArrow != null)
+                sizeArrow.gameObject.SetActive(!isPassable);
         }
 
         // РќР°С…РѕРґРёРј РІСЃРµ СЃРєСЂРёРїС‚С‹ РїРѕРІРµРґРµРЅРёСЏ РЅР° Р±Р»РѕРєРµ Рё РЅР° РµРіРѕ РґРѕС‡РµСЂРЅРёС… РѕР±СЉРµРєС‚Р°С… (РґР»СЏ С‚СЂРёРіРіРµСЂРѕРІ)

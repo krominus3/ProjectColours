@@ -12,8 +12,8 @@ public class BPlayerLensInput : MonoBehaviour
 
     [Header("Input Actions")]
     [SerializeField] private InputActionReference firstLensAction;
-    [SerializeField] private InputActionReference SecondLensAction;
-    [SerializeField] private InputActionReference ThirdLensAction;
+    [SerializeField] private InputActionReference secondLensAction;
+    [SerializeField] private InputActionReference thirdLensAction;
 
     private void Awake()
     {
@@ -22,7 +22,7 @@ public class BPlayerLensInput : MonoBehaviour
             Debug.LogWarning("�� ��������� ���������!");
             inventory = FindAnyObjectByType<LensInventory>();
         }
-        if (!firstLensAction || !SecondLensAction || !ThirdLensAction)
+        if (!firstLensAction || !secondLensAction || !thirdLensAction)
         {
             Debug.LogError("�� ���������� ������������ ����!");
         }
@@ -31,15 +31,15 @@ public class BPlayerLensInput : MonoBehaviour
     private void OnEnable()
     {
         Subscribe(firstLensAction, OnFirstPressed, firstLens);
-        Subscribe(SecondLensAction, OnSecondPressed, SecondLens);
-        Subscribe(ThirdLensAction, OnThirdPressed, ThirdLens);
+        Subscribe(secondLensAction, OnSecondPressed, SecondLens);
+        Subscribe(thirdLensAction, OnThirdPressed, ThirdLens);
     }
 
     private void OnDisable()
     {
         Unsubscribe(firstLensAction, OnFirstPressed);
-        Unsubscribe(SecondLensAction, OnSecondPressed);
-        Unsubscribe(ThirdLensAction, OnThirdPressed);
+        Unsubscribe(secondLensAction, OnSecondPressed);
+        Unsubscribe(thirdLensAction, OnThirdPressed);
     }
 
     private void Subscribe(InputActionReference actionRef, System.Action<InputAction.CallbackContext> handler, LensData lens)

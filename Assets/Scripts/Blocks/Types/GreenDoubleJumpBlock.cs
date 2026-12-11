@@ -4,7 +4,7 @@ public class GreenDoubleJumpBlock : BlockBehavior
 {
     public override LensType RequiredColor => LensType.Green;
 
-    // OnTriggerStay ����������� ������ ����, ���� ����� ������ ��������
+    // OnTriggerStay срабатывает каждый кадр, пока игрок внутри триггера
     private void OnTriggerStay(Collider other)
     {
         if (enabled) return;
@@ -15,8 +15,7 @@ public class GreenDoubleJumpBlock : BlockBehavior
             if (playerMovement != null)
             {
                 playerMovement.AddExtraJump();
-                print("hi");
-                Debug.Log("[GreenBlock] ������ ����� ������� ������!");
+                // Debug.Log("[GreenBlock] Игроку выдан двойной прыжок!");
             }
         }
     }

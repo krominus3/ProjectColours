@@ -15,7 +15,7 @@ public class LensInventory : MonoBehaviour
     {
         if (mixTable == null)
         {
-            Debug.LogError("�� ���������� ������� ���������� � LensInventory!");
+            Debug.LogError("Не подключена таблица смешивания в LensInventory!");
         }
     }
 

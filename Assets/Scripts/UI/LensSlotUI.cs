@@ -8,8 +8,7 @@ public class LensSlotUI : MonoBehaviour
     [SerializeField] private Image slotImage;
 
     [Header("Colours")]
-    [SerializeField] private Color activeColor   = new Color32(251,176,59,255);
-    [SerializeField] private Color inactiveColor = new Color32(50,50,50,255);
+    [SerializeField] private UIColorsData uiColors;
 
     private void Awake()
     {
@@ -38,6 +37,6 @@ public class LensSlotUI : MonoBehaviour
         if (slotImage == null || lens == null || inventory == null) return;
 
         bool equipped = inventory.IsEquipped(lens);
-        slotImage.color = equipped ? activeColor : inactiveColor;
+        slotImage.color = equipped ? uiColors.ActiveColor : uiColors.InactiveColor;
     }
 }

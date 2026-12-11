@@ -1,0 +1,86 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Game : MonoBehaviour
+{
+    public static Game Instance;
+    private AllSavedData saveData = new AllSavedData();
+
+
+    [SerializeField] private SavePlayer playerPrefab;
+    [SerializeField] private SaveBlock[] blocksPrefabs = new SaveBlock[10];
+    [SerializeField] private bool update;
+    [SerializeField] private List<SavePlayer> players = new List<SavePlayer>();
+    [SerializeField] private List<SaveBlock> blocks = new List<SaveBlock>();
+
+    public IReadOnlyCollection<SavePlayer> Players => players;
+    public IReadOnlyCollection<SaveBlock> Blocks => blocks;
+    
+    private AllSavedData gameSave
+    {
+        get
+        {
+            saveData.ActualizeSave(this);
+            return saveData;
+        }
+    }
+
+    public AllSavedData Save => gameSave;
+
+    private void Awake() => Instance = this;
+
+    public void Load(AllSavedData data)
+    {
+        foreach (var player in data.players)
+        {
+            players[0].LoadData(player);
+        }
+        foreach(var block in blocks)
+        {
+            Destroy(block.gameObject);
+        }
+        blocks = new List<SaveBlock>();
+        foreach (var blockData in data.blocks)
+        {
+            var block = Instantiate(GetPrefab(blockData.Color),blockData.Position,blockData.Rotation);
+            block.LoadData(blockData);
+            blocks.Add(block);
+        }
+    }
+    
+    private SaveBlock GetPrefab(LensType type) => type switch
+    {
+        LensType.None => blocksPrefabs[0],
+        LensType.Red => blocksPrefabs[1],
+        LensType.Green => blocksPrefabs[2],
+        LensType.Blue => blocksPrefabs[3],
+        LensType.Cyan => blocksPrefabs[4],
+        LensType.Purple => blocksPrefabs[5],
+        LensType.Yellow => blocksPrefabs[6],
+        LensType.Orange => blocksPrefabs[7],
+        LensType.White => blocksPrefabs[8],
+        LensType.Black => blocksPrefabs[9],
+        _ => blocksPrefabs[0]
+    };
+
+    private void OnValidate()
+    {
+        if(update)
+        {
+            players = new List<SavePlayer>();
+            blocks = new List<SaveBlock>();
+            foreach(GameObject gameObject in GameObject.FindGameObjectsWithTag("Player"))
+            {
+                if(gameObject.GetComponent<SavePlayer>() == null) continue;
+                players.Add(gameObject.GetComponent<SavePlayer>());
+            }
+            foreach(GameObject gameObject in GameObject.FindGameObjectsWithTag("Block"))
+            {
+                if(gameObject.GetComponent<SaveBlock>() == null) continue;
+                blocks.Add(gameObject.GetComponent<SaveBlock>());
+            }
+            update = false;
+        }
+    }
+
+}
