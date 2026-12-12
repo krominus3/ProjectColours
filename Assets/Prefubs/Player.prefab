@@ -1605,7 +1605,7 @@ MonoBehaviour:
   mouseSensitivity: 0.1
   maxLookAngle: 85
   lockCursor: 1
-  _xRotation: 67.40008
+  _xRotation: 0
 --- !u!1 &7637824636134096182
 GameObject:
   m_ObjectHideFlags: 0
@@ -2197,7 +2197,7 @@ CharacterController:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_LayerOverridePriority: 0
   m_ProvidesContacts: 0
   m_Enabled: 1

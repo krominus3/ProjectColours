@@ -1,5 +1,3 @@
-using System;
-using NUnit.Framework;
 using UnityEngine;
 
 public class YellowMovingBlock : MonoBehaviour
@@ -387,7 +385,7 @@ public class YellowMovingBlock : MonoBehaviour
     private void FinishPush()
     {
         _isMoving = false;
-        _targetPosition = _rootObject.position;
+        _targetPosition = _rootObject.position = RoundVector.RoundVector3(_rootObject.position,0.005f);
 
         // Важно: сохраняем новую позицию для BlueSizeBlock
         if (blueBlock != null) blueBlock.SaveBaseTransform();
