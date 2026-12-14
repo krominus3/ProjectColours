@@ -2308,7 +2308,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa196f1049bda0e41a959f5645b290fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDash
-  dashSpeed: 20
+  dashSpeed: 25
   dashDuration: 0.2
   dashCooldown: 1
   cameraTransform: {fileID: 6396231581337478949}

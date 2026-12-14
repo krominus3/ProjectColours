@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class YellowMovingBlock : MonoBehaviour
@@ -35,6 +36,10 @@ public class YellowMovingBlock : MonoBehaviour
 
     private CharacterController _playerController;
     private bool _playerSearched;
+
+    private readonly Collider[] _riderHits = new Collider[16];
+    private readonly YellowMovingBlock[] _riderBuffer = new YellowMovingBlock[8];
+    private int _riderCount;
 
     // Проверка, есть ли активная стрелка
     private bool hasArrow => arrow != null && arrow.isActive;
@@ -170,9 +175,9 @@ public class YellowMovingBlock : MonoBehaviour
         _isMoving = true;
     }
 
-    private const float PushSkin = 0.02f;
+    private const float PushSkin = 0.01f;
     private const float MinPushTravel = 0.01f;
-    private const float PlayerGap = 0.05f; // зазор между блоком и игроком: вплотную CharacterController с крошечным skinWidth «залипает»
+    private const float PlayerGap = 0.1f; // зазор между блоком и игроком: вплотную CharacterController с крошечным skinWidth «залипает»
     private const float RestartCheckDistance = 0.05f; // сколько места должно быть, чтобы стоящий блок со стрелкой тронулся
     private readonly RaycastHit[] _castHits = new RaycastHit[16];
 
@@ -206,18 +211,82 @@ public class YellowMovingBlock : MonoBehaviour
     /// </summary>
     private float TryStep(Vector3 direction, float step)
     {
-        // Физика обновляет позиции объектов, сдвинутых через transform, только раз в физический кадр.
-        // Синхронизируем, чтобы блок видел актуальные стены и другие блоки.
         Physics.SyncTransforms();
 
         float move = ClearDistance(direction, step);
+        if (move <= 0f) return 0f;
 
-        if (move > 0f)
-        {
-            _rootObject.position += direction * move;
-            Physics.SyncTransforms(); // CharacterController сразу должен видеть новое положение блока
-        }
+        // Собираем «пассажиров» ДО сдвига: их коллайдеры ещё точно над блоком
+        GatherRiders();
+
+        Vector3 delta = direction * move;
+        _rootObject.position += delta;
+        Physics.SyncTransforms();
+
+        // Везём пассажиров вместе с собой
+        for (int i = 0; i < _riderCount; i++)
+            _riderBuffer[i].MoveAsRider(delta);
+
         return move;
+    }
+
+    private void GatherRiders()
+    {
+        _riderCount = 0;
+
+        Vector3 scale  = _rootObject.localScale;
+        Vector3 center = _rootObject.position + Vector3.up * (scale.y * 0.5f + 0.05f);
+        Vector3 half   = new Vector3(scale.x * 0.49f, 0.15f, scale.z * 0.49f);
+
+        // Collide, а не Ignore: у блоков коллайдер может быть триггером.
+        // Свои коллайдеры и корень того же блока отфильтруем в цикле.
+        int count = Physics.OverlapBoxNonAlloc(center, half, _riderHits,
+                                            _rootObject.rotation, ~0,
+                                            QueryTriggerInteraction.Collide);
+
+        float ourTop = _rootObject.position.y + scale.y * 0.5f;
+
+        for (int i = 0; i < count && _riderCount < _riderBuffer.Length; i++)
+        {
+            Collider col = _riderHits[i];
+            if (col == null) continue;
+            if (col.transform.IsChildOf(_rootObject)) continue;   // свой же коллайдер
+
+            // Ищем корень блока через ColoredBlock — так работает независимо от того,
+            // на каком объекте висит YellowMovingBlock (корень или ребёнок).
+            ColoredBlock otherRoot = col.GetComponentInParent<ColoredBlock>();
+            if (otherRoot == null || otherRoot == _block) continue;
+
+            // Только то, что реально стоит сверху:
+            //  * центр выше верхней грани,
+            //  * по XZ почти совпадает (отсекает высокие столбы сбоку).
+            if (otherRoot.transform.position.y < ourTop) continue;
+            Vector3 flat = otherRoot.transform.position - _rootObject.position;
+            flat.y = 0f;
+            if (flat.magnitude > Mathf.Max(scale.x, scale.z) * 0.6f) continue;
+
+            // Сам компонент YellowMovingBlock может быть на корне или на любом ребёнке
+            YellowMovingBlock other = otherRoot.GetComponentInChildren<YellowMovingBlock>(true);
+            if (other == null || other == this) continue;
+
+            bool dup = false;
+            for (int j = 0; j < _riderCount; j++)
+                if (_riderBuffer[j] == other) { dup = true; break; }
+            if (dup) continue;
+
+            _riderBuffer[_riderCount++] = other;
+        }
+    }
+
+    public void MoveAsRider(Vector3 delta)
+    {
+        if (hasArrow) return;              // верхний со стрелкой сам себе хозяин
+
+        float dist = delta.magnitude;
+        if (dist < 1e-5f) return;
+
+        TryStep(delta / dist, dist);
+        _targetPosition = _rootObject.position;
     }
 
     /// <summary>
