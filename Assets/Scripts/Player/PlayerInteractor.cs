@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerInteractor : MonoBehaviour
 {
     [Header("Настройки")]
+    [SerializeField] private LayerMask mask = ~0;        // Слои, которые считаем полом
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private InputActionReference interactAction;
     [Tooltip("Насколько глубоко за поверхностью блока ещё засчитывается коллайдер стрелки " +
@@ -31,7 +32,7 @@ public class PlayerInteractor : MonoBehaviour
     {
         Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
-        int count = Physics.RaycastNonAlloc(ray, _hits, interactDistance, ~0, QueryTriggerInteraction.Collide);
+        int count = Physics.RaycastNonAlloc(ray, _hits, interactDistance, mask, QueryTriggerInteraction.Collide);
         System.Array.Sort(_hits, 0, count, ByDistance);
 
 		// 1. Ближайшая твёрдая поверхность: через неё взаимодействовать нельзя.

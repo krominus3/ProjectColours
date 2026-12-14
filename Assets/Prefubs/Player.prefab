@@ -2221,6 +2221,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 798761e1bef2d8045850a611a418f5de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
+  mask:
+    serializedVersion: 2
+    m_Bits: 1015
   interactDistance: 3
   interactAction: {fileID: -1739971547576470529, guid: 2719cd18997a9a14490bb7104be0a08b, type: 3}
   arrowDepthTolerance: 0.1
@@ -2245,7 +2248,7 @@ MonoBehaviour:
   groundCheckDistance: 0.2
   groundMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 1015
 --- !u!114 &5814007805638270688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2347,7 +2350,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: de827a45580ae3043a934f342b416533, type: 2}
   - {fileID: 11400000, guid: 26928ad6feccbbf4e81febba83e261be, type: 2}
   - {fileID: 11400000, guid: 7b81387f847fe0b45a00c86409e64052, type: 2}
-  lensInput: {fileID: 0}
+  lensInput: {fileID: 6363999432088127552}
 --- !u!1 &8502696003595962819
 GameObject:
   m_ObjectHideFlags: 0
