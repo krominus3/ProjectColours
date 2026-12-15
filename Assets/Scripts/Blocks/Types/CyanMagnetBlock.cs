@@ -147,6 +147,9 @@ public class CyanMagnetBlock : MonoBehaviour
             Vector3 move = pull * playerSpeed * Time.fixedDeltaTime;
             if (controller.isGrounded) move += Vector3.down * GroundStick;
             controller.Move(move);
+
+            var playerMovement = controller.GetComponentInParent<PlayerMovement>();
+            if (playerMovement != null) playerMovement.NotifyMagnetActive();
         }
     }
 }

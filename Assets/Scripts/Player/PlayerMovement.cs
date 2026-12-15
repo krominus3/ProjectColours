@@ -45,6 +45,9 @@ public class PlayerMovement : MonoBehaviour
 
     public bool HasExtraJump => _ExtraJump;
 
+    private float _magnetActiveUntil = -1f;
+    private bool IsMagnetActive => Time.time < _magnetActiveUntil;
+
     private void Awake()
     {
         if (controller == null)
@@ -79,15 +82,15 @@ public class PlayerMovement : MonoBehaviour
 
         if (isGrounded && !onGreen)
         {
-            if (velocity.y < 0) velocity.y = -2f;
-            // При приземлении сбрасываем все доп. прыжки
+            // Пока магнит активен — не прибиваем к земле, иначе он будет
+            // бороться с подъёмом/отталкиванием вверх.
+            if (!IsMagnetActive && velocity.y < 0) velocity.y = -2f;
             _ExtraJump = false;
         }
 
         CheckForPlatform();
         if (_currentPlatform != null && isGrounded)
         {
-            // Двигаем игрока на ту же дельту, на которую сдвинулась платформа
             controller.Move(_currentPlatform.DeltaPosition);
         }
 
@@ -99,13 +102,26 @@ public class PlayerMovement : MonoBehaviour
 
         controller.Move(move * speed * Time.deltaTime);
 
-        velocity.y += gravity * Time.deltaTime;
+        // Гравитация выключена, пока магнит двигает игрока.
+        if (!IsMagnetActive)
+        {
+            velocity.y += gravity * Time.deltaTime;
+        }
+        else if (velocity.y < 0f)
+        {
+            // Сбрасываем накопленную скорость вниз, чтобы не тянуло вниз в момент притягивания.
+            velocity.y = 0f;
+        }
+
         CollisionFlags flags = controller.Move(velocity * Time.deltaTime);
 
-        // Упёрлись головой в потолок: гасим скорость вверх, иначе игрок «прилипает»
-        // к потолку, пока гравитация не съест всю накопленную скорость прыжка.
         if ((flags & CollisionFlags.Above) != 0 && velocity.y > 0f)
             velocity.y = 0f;
+    }
+
+    public void NotifyMagnetActive()
+    {
+        _magnetActiveUntil = Time.time + Time.fixedDeltaTime * 2f;
     }
 
     private void CheckForPlatform()
