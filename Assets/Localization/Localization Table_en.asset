@@ -34,6 +34,26 @@ MonoBehaviour:
     m_Localized: Exit
     m_Metadata:
       m_Items: []
+  - m_Id: 2881219445379072
+    m_Localized: Save Slot 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2881265754689536
+    m_Localized: Save Slot 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2881304816242688
+    m_Localized: Save Slot 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2881397745242112
+    m_Localized: Auto Save Slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2881460559138816
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -26,20 +26,21 @@ public class SaveLoadManager : MonoBehaviour
     };
 
     private void Awake() {
-        savePath = Path.Combine(Application.persistentDataPath, "save.json");
         if (playerLinks == null)
             playerLinks = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerLinks>();
     }
 
-    public void SaveData()
+    public void SaveData(int var)
     {
+        savePath = Path.Combine(Application.persistentDataPath, "save_"+var+".json");
         var dataToSave = new AllSavedData();
         string json = JsonConvert.SerializeObject(Game.Instance.Save, Formatting.Indented , JsonSettings);
         File.WriteAllText(savePath, json);
     }
 
-    public void LoadData()
+    public void LoadData(int var)
     {
+        savePath = Path.Combine(Application.persistentDataPath, "save_"+var+".json");
         if (!File.Exists(savePath)) return;
 
         string json = File.ReadAllText(savePath);

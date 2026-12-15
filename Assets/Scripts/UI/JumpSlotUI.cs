@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,6 +7,7 @@ public class JumpSlotUI : MonoBehaviour
     [SerializeField] private PlayerMovement movement;
     [SerializeField] private Image slot;
     [SerializeField] private Image icon;
+    [SerializeField] private TMP_Text toolTip;
 
     [Header("Colours")]
     [SerializeField] private UIColorsData uiColors;
@@ -34,5 +36,6 @@ public class JumpSlotUI : MonoBehaviour
     {
         if (slot != null) slot.color = has ? uiColors.ActiveColor : uiColors.InactiveColor;
         if (icon != null) icon.color = has ? uiColors.ActiveColor : uiColors.InactiveColor;
+        if (icon != null) toolTip.enabled = has;
     }
 }

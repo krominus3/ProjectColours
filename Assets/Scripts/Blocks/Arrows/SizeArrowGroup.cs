@@ -33,6 +33,7 @@ public class SizeArrowGroup : MonoBehaviour
         get => isActive;
         set
         {
+            if(arrow == null) return;
             arrow.SetActive(value);
             isActive = value;
         }

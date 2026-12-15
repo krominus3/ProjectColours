@@ -31,6 +31,26 @@ MonoBehaviour:
     m_Key: exit
     m_Metadata:
       m_Items: []
+  - m_Id: 2881219445379072
+    m_Key: saveSlot1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2881265754689536
+    m_Key: saveSlot2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2881304816242688
+    m_Key: saveSlot3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2881397745242112
+    m_Key: autoSaveSlot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2881460559138816
+    m_Key: back
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

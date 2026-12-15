@@ -1,4 +1,4 @@
-using Unity.VisualScripting;
+using System.Reflection;
 using UnityEngine;
 
 public class YellowMovingBlock : MonoBehaviour
@@ -74,6 +74,7 @@ public class YellowMovingBlock : MonoBehaviour
 
     private void OnDisable()
     {
+        saveBlock.onLoad -= OnLoad;
         saveBlock.onLoad -= OnLoad;
     }
 
