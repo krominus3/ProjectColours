@@ -41,7 +41,7 @@ public class DirectionArrow : BlockArrow
 
     protected override void OnInteract(Vector3 hitPoint)
     {
-        var hitSide = hitPoint - transform.position;
+        var hitSide = VectorPlus.DivideVectors3(hitPoint - transform.position,transform.parent.localScale);
         dir = Vector3.zero;
         if (math.abs(hitSide.x) > math.abs(hitSide.y) && math.abs(hitSide.x) > math.abs(hitSide.z))
             dir.x = MathF.Sign(hitSide.x);

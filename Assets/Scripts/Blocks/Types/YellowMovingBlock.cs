@@ -131,6 +131,7 @@ public class YellowMovingBlock : MonoBehaviour
 
     public void Interact(Vector3 playerLookDirection, Vector3 hitPoint)
     {
+        Debug.Log("touch block");
         // Если стрелка есть: она сама поворачивается на 90°, после чего
         // вызывается Interacted. Блок подхватит новое направление в Update.
         if (hasArrow)
@@ -235,8 +236,8 @@ public class YellowMovingBlock : MonoBehaviour
     {
         _riderCount = 0;
 
-        Vector3 scale  = _rootObject.localScale;
-        Vector3 center = _rootObject.position + Vector3.up * (scale.y * 0.5f + 0.05f);
+        Vector3 scale  = new Vector3(0.1f,1,0.1f);
+        Vector3 center = _rootObject.position + Vector3.up * (scale.y * 0.5f);
         Vector3 half   = new Vector3(scale.x * 0.49f, 0.15f, scale.z * 0.49f);
 
         // Collide, а не Ignore: у блоков коллайдер может быть триггером.
@@ -455,7 +456,7 @@ public class YellowMovingBlock : MonoBehaviour
     private void FinishPush()
     {
         _isMoving = false;
-        _targetPosition = _rootObject.position = RoundVector.RoundVector3(_rootObject.position,0.005f);
+        _targetPosition = _rootObject.position = VectorPlus.RoundVector3(_rootObject.position,0.005f);
 
         // Важно: сохраняем новую позицию для BlueSizeBlock
         if (blueBlock != null) blueBlock.SaveBaseTransform();

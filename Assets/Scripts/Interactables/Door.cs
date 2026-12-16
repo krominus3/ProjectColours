@@ -28,7 +28,7 @@ public class Door : MonoBehaviour
         button.perform -= PerformAction;
     }
 
-    private void Update() {
+    private void FixedUpdate() {
         if (isMoving)
         {
             transform.position = Vector3.SmoothDamp(
