@@ -85,6 +85,7 @@ public class PlayerMovement : MonoBehaviour
             // Пока магнит активен — не прибиваем к земле, иначе он будет
             // бороться с подъёмом/отталкиванием вверх.
             if (!IsMagnetActive && velocity.y < 0) velocity.y = -2f;
+            else if (IsMagnetActive) velocity.y = -2f;
             _ExtraJump = false;
         }
 

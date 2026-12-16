@@ -54,6 +54,18 @@ MonoBehaviour:
     m_Localized: Back
     m_Metadata:
       m_Items: []
+  - m_Id: 3411814172839936
+    m_Localized: 'Whatcha
+
+      Lookin''
+
+      At'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3412603087867904
+    m_Localized: "Press one \n1\nto equip\nred lens\n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

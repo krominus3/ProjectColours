@@ -51,6 +51,14 @@ MonoBehaviour:
     m_Key: back
     m_Metadata:
       m_Items: []
+  - m_Id: 3411814172839936
+    m_Key: lookin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3412603087867904
+    m_Key: press_one
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

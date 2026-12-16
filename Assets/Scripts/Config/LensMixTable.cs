@@ -11,6 +11,8 @@ public class LensMixTable : ScriptableObject
         public LensType a;
         public LensType b;
         public LensType result;
+        
+        public bool orderMater;
     }
 
     public List<MixRule> rules = new();
@@ -24,7 +26,10 @@ public class LensMixTable : ScriptableObject
         foreach (var r in rules)
         {
             _cache[(r.a, r.b)] = r.result;
-            _cache[(r.b, r.a)] = r.result; // коммутативность
+            if (!r.orderMater) _cache[(r.b, r.a)] = r.result; // коммутативность
+            Debug.Log(r.a);
+            Debug.Log(r.b);
+            Debug.Log(_cache[(r.a, r.b)]);
         }
     }
 

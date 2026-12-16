@@ -4182,7 +4182,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 1.9
-  m_Radius: 0.49
+  m_Radius: 0.45
   m_SlopeLimit: 46
   m_StepOffset: 0.25
   m_SkinWidth: 0.0001

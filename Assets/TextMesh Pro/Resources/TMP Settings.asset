@@ -37,6 +37,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6941dd9604fd96544bffd8a56595f779, type: 2}
   - {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   - {fileID: 11400000, guid: 9a83b7214f47f7f4882ad98a3c760af8, type: 2}
+  - {fileID: 11400000, guid: 6b5e33d8b1f454e4284831e012085ac2, type: 2}
   m_matchMaterialPreset: 1
   m_HideSubTextObjects: 0
   m_defaultSpriteAsset: {fileID: 11400000, guid: c41005c129ba4d66911b75229fd70b45, type: 2}

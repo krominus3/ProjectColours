@@ -10,6 +10,7 @@ public class LensInventory : MonoBehaviour
     public event Action<LensType> OnLensChanged;
 
     public LensType CurrentColor { get; private set; } = LensType.None;
+    public LensMixTable MixTable => mixTable;
 
     private void Awake()
     {

@@ -35,11 +35,12 @@ public class CyanMagnetBlock : MonoBehaviour
     [Header("Луч")]
     [SerializeField] private LineRenderer lineRenderer;
 
+    [SerializeField] private ColoredBlock _block;
+
     // Небольшое смещение вниз, чтобы компенсировать потерю контакта с землёй
     // CharacterController.isGrounded (он теряется во время вызова Move).
-    private const float GroundStick = 0.01f;
+    private const float GroundStick = 0.05f;
 
-    private ColoredBlock _block;
     private Transform _root;
     private readonly RaycastHit[] _hits = new RaycastHit[16];
 
@@ -53,7 +54,10 @@ public class CyanMagnetBlock : MonoBehaviour
 
     private void Awake()
     {
-        _block = GetComponentInParent<ColoredBlock>();
+        
+        if (_block == null)
+            _block = GetComponentInParent<ColoredBlock>();
+
         _root = _block != null ? _block.transform : transform;
 
         if (directionArrow == null)
@@ -125,8 +129,18 @@ public class CyanMagnetBlock : MonoBehaviour
     private bool IsMagnetic(Collider col)
     {
         if (col.CompareTag(magneticTag)) return true;
-        return affectPlayer && col.GetComponentInParent<CharacterController>() != null;
+        if (col.CompareTag("Player"))
+        {
+            links = col.GetComponentInParent<PlayerLinks>();
+            controller = links.CharacterController;
+            return affectPlayer && controller != null && links.Inventory.MixTable.Mix(LensType.Cyan,links.Inventory.CurrentColor) == LensType.Cyan;
+        } 
+        return false;
     }
+    
+    private PlayerLinks links;
+    private CharacterController controller;
+    private PlayerMovement movement;
 
     private void ApplyForce(RaycastHit hit, Vector3 dir)
     {
@@ -141,15 +155,17 @@ public class CyanMagnetBlock : MonoBehaviour
         }
 
         // Игрок на CharacterController
-        var controller = hit.collider.GetComponentInParent<CharacterController>();
+        links = hit.collider.GetComponentInParent<PlayerLinks>();
+        controller = links.CharacterController;
+
         if (controller != null && controller.enabled)
         {
             Vector3 move = pull * playerSpeed * Time.fixedDeltaTime;
             if (controller.isGrounded) move += Vector3.down * GroundStick;
             controller.Move(move);
 
-            var playerMovement = controller.GetComponentInParent<PlayerMovement>();
-            if (playerMovement != null) playerMovement.NotifyMagnetActive();
+            movement = links.Movement;
+            if (movement != null) movement.NotifyMagnetActive();
         }
     }
 }

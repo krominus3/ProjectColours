@@ -16,36 +16,48 @@ MonoBehaviour:
   - a: 2
     b: 3
     result: 7
+    orderMater: 0
   - a: 2
     b: 1
     result: 4
+    orderMater: 0
   - a: 3
     b: 1
     result: 5
+    orderMater: 0
   - a: 7
     b: 5
     result: 3
+    orderMater: 0
   - a: 7
     b: 4
     result: 2
+    orderMater: 0
   - a: 4
     b: 5
     result: 1
+    orderMater: 0
   - a: 4
     b: 1
     result: 4
+    orderMater: 1
   - a: 4
     b: 2
     result: 4
+    orderMater: 1
   - a: 7
     b: 2
     result: 7
+    orderMater: 1
   - a: 7
     b: 3
     result: 7
+    orderMater: 1
   - a: 5
     b: 1
     result: 5
+    orderMater: 1
   - a: 5
     b: 3
     result: 5
+    orderMater: 1
