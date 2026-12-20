@@ -107,8 +107,8 @@ Material:
     - _AlphaClip: 0
     - _AlphaToMask: 0
     - _Blend: 0
-    - _Blend1: 0.5
-    - _Blend2: 0.5
+    - _Blend1: 0.33
+    - _Blend2: 0.33
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
     - _ClearCoatMask: 0

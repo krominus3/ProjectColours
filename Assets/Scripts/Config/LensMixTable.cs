@@ -27,9 +27,6 @@ public class LensMixTable : ScriptableObject
         {
             _cache[(r.a, r.b)] = r.result;
             if (!r.orderMater) _cache[(r.b, r.a)] = r.result; // коммутативность
-            Debug.Log(r.a);
-            Debug.Log(r.b);
-            Debug.Log(_cache[(r.a, r.b)]);
         }
     }
 

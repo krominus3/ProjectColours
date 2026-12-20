@@ -59,7 +59,7 @@ PrefabInstance:
     - target: {fileID: 2073023105608672271, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: dee4add77c1d0624faf57a7fc02223b9, type: 2}
+      objectReference: {fileID: 2100000, guid: 1375b346ad9498a4e96fdbd0637fbb8a, type: 2}
     - target: {fileID: 4805934473810986165, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
       propertyPath: baseColor
       value: 4

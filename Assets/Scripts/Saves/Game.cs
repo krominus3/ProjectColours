@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Game : MonoBehaviour
@@ -11,10 +12,10 @@ public class Game : MonoBehaviour
     [SerializeField] private SaveBlock[] blocksPrefabs = new SaveBlock[10];
     [SerializeField] private bool update;
     [SerializeField] private List<SavePlayer> players = new List<SavePlayer>();
-    [SerializeField] private List<SaveBlock> blocks = new List<SaveBlock>();
+    [SerializeField] private List<Level> levels = new List<Level>();
 
     public IReadOnlyCollection<SavePlayer> Players => players;
-    public IReadOnlyCollection<SaveBlock> Blocks => blocks;
+    public IReadOnlyCollection<Level> Levels => levels;
     
     private AllSavedData gameSave
     {
@@ -35,16 +36,17 @@ public class Game : MonoBehaviour
         {
             players[0].LoadData(player);
         }
-        foreach(var block in blocks)
+        foreach(var level in levels)
         {
-            Destroy(block.gameObject);
+            foreach(var obj in level.ObjectsToSave)
+                Destroy(obj.gameObject);
+            level.ClearList();
         }
-        blocks = new List<SaveBlock>();
-        foreach (var blockData in data.blocks)
+        foreach (var levelData in data.levels)
         {
-            var block = Instantiate(GetPrefab(blockData.Color),blockData.Position,blockData.Rotation);
-            block.LoadData(blockData);
-            blocks.Add(block);
+            var level = Levels.FirstOrDefault(level => level.name == levelData.levelName);
+            foreach (var blockData in levelData.blocks)
+                level.InstantiateBlock(blockData,GetPrefab(blockData.Color));
         }
     }
     
@@ -63,24 +65,24 @@ public class Game : MonoBehaviour
         _ => blocksPrefabs[0]
     };
 
-    private void OnValidate()
-    {
-        if(update)
-        {
-            players = new List<SavePlayer>();
-            blocks = new List<SaveBlock>();
-            foreach(GameObject gameObject in GameObject.FindGameObjectsWithTag("Player"))
-            {
-                if(gameObject.GetComponent<SavePlayer>() == null) continue;
-                players.Add(gameObject.GetComponent<SavePlayer>());
-            }
-            foreach(GameObject gameObject in GameObject.FindGameObjectsWithTag("Block"))
-            {
-                if(gameObject.GetComponent<SaveBlock>() == null) continue;
-                blocks.Add(gameObject.GetComponent<SaveBlock>());
-            }
-            update = false;
-        }
-    }
+    // private void OnValidate()
+    // {
+    //     if(update)
+    //     {
+    //         players = new List<SavePlayer>();
+    //         blocks = new List<SaveBlock>();
+    //         foreach(GameObject gameObject in GameObject.FindGameObjectsWithTag("Player"))
+    //         {
+    //             if(gameObject.GetComponent<SavePlayer>() == null) continue;
+    //             players.Add(gameObject.GetComponent<SavePlayer>());
+    //         }
+    //         foreach(GameObject gameObject in GameObject.FindGameObjectsWithTag("Block"))
+    //         {
+    //             if(gameObject.GetComponent<SaveBlock>() == null) continue;
+    //             blocks.Add(gameObject.GetComponent<SaveBlock>());
+    //         }
+    //         update = false;
+    //     }
+    // }
 
 }
