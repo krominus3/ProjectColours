@@ -19,8 +19,6 @@ public class Game : MonoBehaviour
     [SerializeField] private List<SavePlayer> players = new List<SavePlayer>();
     [SerializeField] private List<Level> levels = new List<Level>();
 
-    [SerializeField] private InputActionReference resetAction;
-
     public string curentLevel = "Hub";
 
     public IReadOnlyCollection<SavePlayer> Players => players;
@@ -38,18 +36,6 @@ public class Game : MonoBehaviour
     public AllSavedData Save => gameSave;
 
     private void Awake() => Instance = this;
-
-    private void OnEnable()
-    {
-        resetAction.action.Enable();
-        resetAction.action.performed += ResetLevel;
-    }
-
-    private void OnDisable()
-    {
-        resetAction.action.Disable();
-        resetAction.action.performed -= ResetLevel;
-    }
 
     public void Load(AllSavedData data)
     {
@@ -72,25 +58,25 @@ public class Game : MonoBehaviour
     }
 
     private Level level;
-    private Level levelPrefab;
+    private LevelData levelData;
 
-    private void ResetLevel(InputAction.CallbackContext context)
+    public void ResetLevel(List<LevelData> levelsData)
     {
         level = Levels.FirstOrDefault(level => level.name == curentLevel);
-        var position = level.transform.position;
-        levelPrefab = levelsPrefabs.FirstOrDefault(level => level.name == curentLevel);
-        levels.Remove(level);
-        Destroy(level.gameObject);
-        var newLevel = Instantiate(levelPrefab, position, Quaternion.identity, levelsLink);
-        levels.Add(newLevel);
-        newLevel.name = curentLevel;
-        newLevel.game = this;
+        foreach(var obj in level.ObjectsToSave)
+            Destroy(obj.gameObject);
+        level.ClearList();
+
+        levelData = levelsData.FirstOrDefault(data => data.levelName == curentLevel);
+        
+        foreach (var blockData in levelData.blocks)
+            level.InstantiateBlock(blockData,GetPrefab(blockData.Color));
 
         foreach (SavePlayer player in players)
         {
             var cc = player.transform.GetComponent<CharacterController>();
             cc.enabled = false;
-            player.transform.position = newLevel.transform.position + new Vector3(0,1,0);
+            player.transform.position = level.transform.position + new Vector3(0,1,0);
             cc.enabled = true;
         }
     }

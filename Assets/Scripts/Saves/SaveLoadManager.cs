@@ -2,6 +2,7 @@ using System.IO;
 using UnityEngine;
 using Newtonsoft.Json;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 
 public class SaveLoadManager : MonoBehaviour
@@ -10,6 +11,10 @@ public class SaveLoadManager : MonoBehaviour
     [SerializeField] private PlayerLinks playerLinks;
     [SerializeField] private GameObject[] prefabs;
     [SerializeField] private List<LensData> colors;
+
+    [SerializeField] private InputActionReference resetAction;
+
+    // [SerializeField] bool update;
     // [SerializeField] private InputActionReference saveAction;
     // [SerializeField] private InputActionReference loadAction;
 
@@ -24,6 +29,18 @@ public class SaveLoadManager : MonoBehaviour
         ReferenceLoopHandling = ReferenceLoopHandling.Ignore,
         NullValueHandling = NullValueHandling.Ignore,
     };
+
+    private void OnEnable()
+    {
+        resetAction.action.Enable();
+        resetAction.action.performed += ResetLevel;
+    }
+
+    private void OnDisable()
+    {
+        resetAction.action.Disable();
+        resetAction.action.performed -= ResetLevel;
+    }
 
     private void Awake() {
         if (playerLinks == null)
@@ -47,5 +64,16 @@ public class SaveLoadManager : MonoBehaviour
         var data = JsonConvert.DeserializeObject<AllSavedData>(json);
 
         Game.Instance.Load(data);
+    }
+
+    public void ResetLevel(InputAction.CallbackContext context)
+    {
+        savePath = Path.Combine(Application.dataPath, "Data/LevelsData.json");
+        if (!File.Exists(savePath)) return;
+
+        string json = File.ReadAllText(savePath);
+        var data = JsonConvert.DeserializeObject<LevelData[]>(json);
+
+        Game.Instance.ResetLevel(new List<LevelData>(data));
     }
 }

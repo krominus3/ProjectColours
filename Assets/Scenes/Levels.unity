@@ -236,7 +236,36 @@ PrefabInstance:
       propertyPath: m_Name
       value: R1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3563655690919346338, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 179226418288070436, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 44547736847106731, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 8005305095293854214, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 778235700091938644, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 554252407649888102, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 930024473874974926, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 3710907440082458299, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 3598178051222294309, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 5938674617859432879, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 2834872674378066042, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 7893525062446896186, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 8324894690600515913, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 8076216585046714663, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 5940212362987363804, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 1374666359055172482, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 4870319677941911097, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 1151856240200324308, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 3163320040771044842, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 6979082077299140229, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 2947598461503588691, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 562612277586904880, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 4564082118459102086, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 8293062287196474747, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 36879760584413489, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 7885120362652553635, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 3075346416475249754, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 61976859441461723, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
+    - {fileID: 1663858398789172793, guid: 84c6c1eb79de36b4d8b720d32ffece70, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -1005,7 +1034,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3494499090963512246, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
+    - {fileID: 7707620005693094760, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
+    - {fileID: 7333725707134396130, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
+    - {fileID: 3715867743173964343, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
+    - {fileID: 982881293685163613, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
+    - {fileID: 2153990247491023447, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
+    - {fileID: 8917991340712936381, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
+    - {fileID: 8719189503486134672, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
+    - {fileID: 926500447939552220, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
+    - {fileID: 5959378493248366570, guid: a774b977c66689f44abf75fd632d32b5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1933,6 +1972,7 @@ GameObject:
   - component: {fileID: 1314277631}
   - component: {fileID: 1314277630}
   - component: {fileID: 1314277629}
+  - component: {fileID: 1314277632}
   m_Layer: 0
   m_Name: GameSaver
   m_TagString: Untagged
@@ -1988,7 +2028,6 @@ MonoBehaviour:
   - {fileID: 1402458599}
   - {fileID: 1974588051}
   - {fileID: 1564719041}
-  resetAction: {fileID: 1572151522631716686, guid: d5ae9161b4adcab4397871f4d7718b86, type: 3}
   curentLevel: Hub
 --- !u!114 &1314277630
 MonoBehaviour:
@@ -2019,6 +2058,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: de827a45580ae3043a934f342b416533, type: 2}
   - {fileID: 11400000, guid: 26928ad6feccbbf4e81febba83e261be, type: 2}
   - {fileID: 11400000, guid: 7b81387f847fe0b45a00c86409e64052, type: 2}
+  resetAction: {fileID: 1572151522631716686, guid: d5ae9161b4adcab4397871f4d7718b86, type: 3}
 --- !u!4 &1314277631
 Transform:
   m_ObjectHideFlags: 0
@@ -2043,6 +2083,20 @@ Transform:
   - {fileID: 1698637311}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1314277632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1314277628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f58c20afeb3f4b4ab93f15b25f73add, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetupReset
+  game: {fileID: 1314277629}
+  update: 0
 --- !u!4 &1402458598 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6818133555979478276, guid: 69c295e0e03a36a438c598cdfad2a031, type: 3}
@@ -2570,7 +2624,57 @@ PrefabInstance:
       propertyPath: game
       value: 
       objectReference: {fileID: 1314277629}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3224428766700757890, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 2691228345699244490, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 8405877242129829774, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 40004220767516815, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 8439133112489790308, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 3934710060113701712, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 6546935179549781702, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 8201064248179420078, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 2512016818777928496, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 8226869050163193022, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 4947406249023614620, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 5573486613115237578, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 507349372506399674, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 3734488652579326422, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 8956489588717429143, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 8354397248335746129, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 1182776371482899676, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 7064753244973224098, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 5102911023799911296, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 7689369732215794600, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 9143603769282969594, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 6293836882339904456, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 7699941184711308728, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 719861694173209537, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 7797210727841013019, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 1933797810529317949, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 4424036066316545036, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 3547799074738669027, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 8993355556079271926, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 2663628300357663596, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 2052231205286221293, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 6639272277746781882, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 575264589945645215, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 1246560830779800541, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 6429878699258713651, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 5732085686048141624, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 2595545818115626001, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 532837145419297401, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 5426813001657743981, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 4751143388208545138, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 31213199009389625, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 4362780488601737694, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 1263763054268847256, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 6256791025006129112, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 7582936061158696045, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 5155540936648216256, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 8346443847415355733, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 8318891394977127570, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 1486545645697249431, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
+    - {fileID: 9075711644551864091, guid: 670d3a5e8113dce42b6bfff286b9d1c3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
