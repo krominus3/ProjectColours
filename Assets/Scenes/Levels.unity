@@ -6,7 +6,7 @@ OcclusionCullingSettings:
   serializedVersion: 2
   m_OcclusionBakeSettings:
     smallestOccluder: 0.5
-    smallestHole: 0.25
+    smallestHole: 0.1
     backfaceThreshold: 100
   m_SceneGUID: fe515a13f7589db4c81285668144a998
   m_OcclusionCullingData: {fileID: 36300000, guid: 3e0896776db907547b49743ba1b60f44, type: 2}

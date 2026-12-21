@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class BlockVisibilityManager : MonoBehaviour
@@ -12,7 +13,6 @@ public class BlockVisibilityManager : MonoBehaviour
     [SerializeField] private float updateInterval = 0.1f;
 
     private float _timer;
-    private Plane[] _frustumPlanes = new Plane[6];
 
     private void Awake()
     {
@@ -39,26 +39,13 @@ public class BlockVisibilityManager : MonoBehaviour
 
     private void UpdateVisibility()
     {
-        GeometryUtility.CalculateFrustumPlanes(playerCamera, _frustumPlanes);
-
         LensType currentLens = inventory.CurrentColor;
 
         foreach (var block in ColoredBlock.AllBlocks)
         {
             if (block == null) continue;
 
-            // Если игрок внутри блока — не трогаем блок вообще,
-            // чтобы он не "включился" обратно и не зажал игрока.
-            if (inventory.CurrentColor == block.baseColor)
-                if (IsPlayerInside(block))
-                {
-                    block.ReactToLens(currentLens);
-                    continue;
-                }
-
-            bool isVisible = GeometryUtility.TestPlanesAABB(_frustumPlanes, block.GetBounds());
-
-            if (isVisible)
+            if (block._rend.isVisible)
                 block.ReactToLens(currentLens);
             else
                 block.ResetToBaseState();
