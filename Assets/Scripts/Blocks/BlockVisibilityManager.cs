@@ -13,6 +13,7 @@ public class BlockVisibilityManager : MonoBehaviour
     [SerializeField] private float updateInterval = 0.1f;
 
     private float _timer;
+    private Plane[] _frustumPlanes = new Plane[6];
 
     private void Awake()
     {
@@ -39,13 +40,18 @@ public class BlockVisibilityManager : MonoBehaviour
 
     private void UpdateVisibility()
     {
+        GeometryUtility.CalculateFrustumPlanes(playerCamera, _frustumPlanes);
+
         LensType currentLens = inventory.CurrentColor;
 
         foreach (var block in ColoredBlock.AllBlocks)
         {
             if (block == null) continue;
+            if (block._rend == null) continue;
 
-            if (block._rend.isVisible)
+            bool isInCamera = GeometryUtility.TestPlanesAABB(_frustumPlanes, block.GetBounds());
+
+            if ((block._rend.isVisible && isInCamera) || (block.baseColor == currentLens && IsPlayerInside(block)))
                 block.ReactToLens(currentLens);
             else
                 block.ResetToBaseState();
