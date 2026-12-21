@@ -71,13 +71,17 @@ public class Game : MonoBehaviour
         }
     }
 
+    private Level level;
+    private Level levelPrefab;
+
     private void ResetLevel(InputAction.CallbackContext context)
     {
-        var level = Levels.FirstOrDefault(level => level.name == curentLevel);
-        var levelPrefab = levelsPrefabs.FirstOrDefault(level => level.name == curentLevel);
-        var newLevel = Instantiate(levelPrefab,level.transform.position,Quaternion.identity,levelsLink);
+        level = Levels.FirstOrDefault(level => level.name == curentLevel);
+        var position = level.transform.position;
+        levelPrefab = levelsPrefabs.FirstOrDefault(level => level.name == curentLevel);
         levels.Remove(level);
         Destroy(level.gameObject);
+        var newLevel = Instantiate(levelPrefab, position, Quaternion.identity, levelsLink);
         levels.Add(newLevel);
         newLevel.name = curentLevel;
         newLevel.game = this;
@@ -86,7 +90,7 @@ public class Game : MonoBehaviour
         {
             var cc = player.transform.GetComponent<CharacterController>();
             cc.enabled = false;
-            player.transform.position = newLevel.transform.position;
+            player.transform.position = newLevel.transform.position + new Vector3(0,1,0);
             cc.enabled = true;
         }
     }
