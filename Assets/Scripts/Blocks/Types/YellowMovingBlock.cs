@@ -131,7 +131,6 @@ public class YellowMovingBlock : MonoBehaviour
 
     public void Interact(Vector3 playerLookDirection, Vector3 hitPoint)
     {
-        Debug.Log("touch block");
         // Если стрелка есть: она сама поворачивается на 90°, после чего
         // вызывается Interacted. Блок подхватит новое направление в Update.
         if (hasArrow)

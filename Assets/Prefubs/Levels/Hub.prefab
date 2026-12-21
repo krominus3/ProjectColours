@@ -983,6 +983,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1611653166312552533}
   - component: {fileID: 7648056744346924031}
+  - component: {fileID: 1620995972262088247}
   m_Layer: 0
   m_Name: Hub
   m_TagString: Untagged
@@ -1022,6 +1023,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Level
   objectsToSave:
   - {fileID: 2645447878043535953}
+--- !u!65 &1620995972262088247
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2399701693834466642}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 3, z: 1}
+  m_Center: {x: 0, y: 1.5, z: 4}
 --- !u!1 &2809592180160534821
 GameObject:
   m_ObjectHideFlags: 0

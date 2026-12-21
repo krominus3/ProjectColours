@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Game : MonoBehaviour
 {
@@ -10,9 +11,17 @@ public class Game : MonoBehaviour
 
     [SerializeField] private SavePlayer playerPrefab;
     [SerializeField] private SaveBlock[] blocksPrefabs = new SaveBlock[10];
+    [SerializeField] private List<Level> levelsPrefabs = new List<Level>();
+
+    [SerializeField] private Transform levelsLink;
+
     [SerializeField] private bool update;
     [SerializeField] private List<SavePlayer> players = new List<SavePlayer>();
     [SerializeField] private List<Level> levels = new List<Level>();
+
+    [SerializeField] private InputActionReference resetAction;
+
+    public string curentLevel = "Hub";
 
     public IReadOnlyCollection<SavePlayer> Players => players;
     public IReadOnlyCollection<Level> Levels => levels;
@@ -29,6 +38,18 @@ public class Game : MonoBehaviour
     public AllSavedData Save => gameSave;
 
     private void Awake() => Instance = this;
+
+    private void OnEnable()
+    {
+        resetAction.action.Enable();
+        resetAction.action.performed += ResetLevel;
+    }
+
+    private void OnDisable()
+    {
+        resetAction.action.Disable();
+        resetAction.action.performed -= ResetLevel;
+    }
 
     public void Load(AllSavedData data)
     {
@@ -49,7 +70,27 @@ public class Game : MonoBehaviour
                 level.InstantiateBlock(blockData,GetPrefab(blockData.Color));
         }
     }
-    
+
+    private void ResetLevel(InputAction.CallbackContext context)
+    {
+        var level = Levels.FirstOrDefault(level => level.name == curentLevel);
+        var levelPrefab = levelsPrefabs.FirstOrDefault(level => level.name == curentLevel);
+        var newLevel = Instantiate(levelPrefab,level.transform.position,Quaternion.identity,levelsLink);
+        levels.Remove(level);
+        Destroy(level.gameObject);
+        levels.Add(newLevel);
+        newLevel.name = curentLevel;
+        newLevel.game = this;
+
+        foreach (SavePlayer player in players)
+        {
+            var cc = player.transform.GetComponent<CharacterController>();
+            cc.enabled = false;
+            player.transform.position = newLevel.transform.position;
+            cc.enabled = true;
+        }
+    }
+
     private SaveBlock GetPrefab(LensType type) => type switch
     {
         LensType.None => blocksPrefabs[0],
