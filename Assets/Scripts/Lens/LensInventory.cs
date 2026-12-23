@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class LensInventory : MonoBehaviour
@@ -57,4 +58,29 @@ public class LensInventory : MonoBehaviour
 
         OnLensChanged?.Invoke(CurrentColor);
     }
+
+    //Lenses Unlock logic
+
+    public event Action<LensType,bool> LensUnlocked;
+
+    private List<UnlockedLenses> unlockedLenses = new List<UnlockedLenses>()
+    {
+        new UnlockedLenses() { lens = LensType.Red, isUnlocked = true},
+        new UnlockedLenses() { lens = LensType.Green, isUnlocked = false},
+        new UnlockedLenses() { lens = LensType.Blue, isUnlocked = false},
+    };
+    public List<UnlockedLenses> UnlockedLenses => unlockedLenses;
+
+    public void UnlockLens(LensType lens, bool isUnlocked)
+    {
+        unlockedLenses.FirstOrDefault(data => data.lens == lens).isUnlocked = isUnlocked;
+        LensUnlocked(lens,isUnlocked);
+    }
+}
+
+[Serializable]
+public class UnlockedLenses
+{
+    public LensType lens;
+    public bool isUnlocked;
 }

@@ -94,7 +94,8 @@ public class ColoredBlock : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (lastButton != null) lastButton.resetDoor(transform.GetComponent<Collider>());
+        if (lastButton != null)
+            lastButton.resetDoor(transform.GetComponent<Collider>());
     }
 
     public Bounds GetBounds() => _rend != null ? _rend.bounds : new Bounds(transform.position, Vector3.one);

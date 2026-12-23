@@ -14,7 +14,6 @@ public class SaveLoadManager : MonoBehaviour
 
     [SerializeField] private InputActionReference resetAction;
 
-    // [SerializeField] bool update;
     // [SerializeField] private InputActionReference saveAction;
     // [SerializeField] private InputActionReference loadAction;
 

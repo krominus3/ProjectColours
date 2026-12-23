@@ -47,5 +47,6 @@ public class SavePlayer : MonoBehaviour
         LensType.Red => lenses[0],
         LensType.Green => lenses[1],
         LensType.Blue => lenses[2],
+        _ => null
     };
 }

@@ -95,25 +95,4 @@ public class Game : MonoBehaviour
         LensType.Black => blocksPrefabs[9],
         _ => blocksPrefabs[0]
     };
-
-    // private void OnValidate()
-    // {
-    //     if(update)
-    //     {
-    //         players = new List<SavePlayer>();
-    //         blocks = new List<SaveBlock>();
-    //         foreach(GameObject gameObject in GameObject.FindGameObjectsWithTag("Player"))
-    //         {
-    //             if(gameObject.GetComponent<SavePlayer>() == null) continue;
-    //             players.Add(gameObject.GetComponent<SavePlayer>());
-    //         }
-    //         foreach(GameObject gameObject in GameObject.FindGameObjectsWithTag("Block"))
-    //         {
-    //             if(gameObject.GetComponent<SaveBlock>() == null) continue;
-    //             blocks.Add(gameObject.GetComponent<SaveBlock>());
-    //         }
-    //         update = false;
-    //     }
-    // }
-
 }
