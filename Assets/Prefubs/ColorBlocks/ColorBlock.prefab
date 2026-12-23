@@ -192,6 +192,11 @@ MonoBehaviour:
   sizeArrow: {fileID: 6042722226073079232}
   trigger: {fileID: 7337027180585177147}
   mixTable: {fileID: 11400000, guid: c27cd2570859b9345913abcc21fa77bb, type: 2}
+  materials:
+  - {fileID: 2100000, guid: 93aac551c2e57c840a7a2656eb0b45f0, type: 2}
+  - {fileID: 2100000, guid: 679714286e10c194d803b08134a17ef0, type: 2}
+  _rend: {fileID: 0}
+  isVisible: 0
 --- !u!114 &1662330850277998378
 MonoBehaviour:
   m_ObjectHideFlags: 0

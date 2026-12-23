@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class BlockVisibilityManager : MonoBehaviour
@@ -46,19 +47,11 @@ public class BlockVisibilityManager : MonoBehaviour
         foreach (var block in ColoredBlock.AllBlocks)
         {
             if (block == null) continue;
+            if (block._rend == null) continue;
 
-            // Если игрок внутри блока — не трогаем блок вообще,
-            // чтобы он не "включился" обратно и не зажал игрока.
-            if (inventory.CurrentColor == block.baseColor)
-                if (IsPlayerInside(block))
-                {
-                    block.ReactToLens(currentLens);
-                    continue;
-                }
+            bool isInCamera = GeometryUtility.TestPlanesAABB(_frustumPlanes, block.GetBounds());
 
-            bool isVisible = GeometryUtility.TestPlanesAABB(_frustumPlanes, block.GetBounds());
-
-            if (isVisible)
+            if ((block._rend.isVisible && isInCamera) || (block.baseColor == currentLens && IsPlayerInside(block)))
                 block.ReactToLens(currentLens);
             else
                 block.ResetToBaseState();

@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: baseColor
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4805934473810986165, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
+      propertyPath: 'materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 844fbfe0e1ff2534395404d5f66b2223, type: 2}
     - target: {fileID: 5359557573614340206, guid: b89d0c5847f6eba43bf71ff5eb4160c3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
