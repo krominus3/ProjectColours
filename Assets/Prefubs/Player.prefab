@@ -321,6 +321,7 @@ MonoBehaviour:
   cameraControl: {fileID: 8770643540945858263}
   gameSaver: {fileID: 0}
   continueButton: {fileID: 683110625621087861}
+  exitButton: {fileID: 3565791784376882446}
   saveMenuButton: {fileID: 3751558800981054280}
   loadMenuButton: {fileID: 6936895832321149744}
   backButton: {fileID: 3539492616981767486}

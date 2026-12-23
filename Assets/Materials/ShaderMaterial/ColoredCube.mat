@@ -1,0 +1,244 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-2337284995905527552
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ColoredCube
+  m_Shader: {fileID: 4800000, guid: d6a83da152c4ad349875ae11e90b40b2, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: fe41602b7c7c53a4f86ff6d2a0ced23f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AOSamples: 3
+    - _BoundsRadius: 1
+    - _CloseFadeDist: 0
+    - _DenseThreshold: 0.99
+    - _FadeDistance: 0
+    - _MaskInfluence: 0
+    - _MaxDistance: 100
+    - _MaxSteps: 256
+    - _Metallic: 0
+    - _MinStepBase: 0
+    - _MinStepScale: 0
+    - _ShadowSteps: 32
+    - _Shape0Metallic: 0
+    - _Shape0Override: 0
+    - _Shape0Round: 0.025
+    - _Shape0Smoothness: 0
+    - _Shape0Type: 2
+    - _Shape10Blend: 0.3
+    - _Shape10Metallic: 0
+    - _Shape10Op: 0
+    - _Shape10Override: 0
+    - _Shape10Round: 0
+    - _Shape10Smoothness: 0
+    - _Shape10Type: 0
+    - _Shape11Blend: 0.3
+    - _Shape11Metallic: 0
+    - _Shape11Op: 0
+    - _Shape11Override: 0
+    - _Shape11Round: 0
+    - _Shape11Smoothness: 0
+    - _Shape11Type: 0
+    - _Shape12Blend: 0.3
+    - _Shape12Metallic: 0
+    - _Shape12Op: 0
+    - _Shape12Override: 0
+    - _Shape12Round: 0
+    - _Shape12Smoothness: 0
+    - _Shape12Type: 0
+    - _Shape13Blend: 0.3
+    - _Shape13Metallic: 0
+    - _Shape13Op: 0
+    - _Shape13Override: 0
+    - _Shape13Round: 0
+    - _Shape13Smoothness: 0
+    - _Shape13Type: 0
+    - _Shape14Blend: 0.3
+    - _Shape14Metallic: 0
+    - _Shape14Op: 0
+    - _Shape14Override: 0
+    - _Shape14Round: 0
+    - _Shape14Smoothness: 0
+    - _Shape14Type: 0
+    - _Shape1Blend: 0
+    - _Shape1Metallic: 0
+    - _Shape1Op: 0
+    - _Shape1Override: 0
+    - _Shape1Round: 0.025
+    - _Shape1Smoothness: 0
+    - _Shape1Type: 2
+    - _Shape2Blend: 0
+    - _Shape2Metallic: 0
+    - _Shape2Op: 0
+    - _Shape2Override: 0
+    - _Shape2Round: 0.025
+    - _Shape2Smoothness: 0
+    - _Shape2Type: 2
+    - _Shape3Blend: 0
+    - _Shape3Metallic: 0
+    - _Shape3Op: 0
+    - _Shape3Override: 0
+    - _Shape3Round: 0.025
+    - _Shape3Smoothness: 0
+    - _Shape3Type: 2
+    - _Shape4Blend: 0
+    - _Shape4Metallic: 0
+    - _Shape4Op: 0
+    - _Shape4Override: 0
+    - _Shape4Round: 0
+    - _Shape4Smoothness: 0
+    - _Shape4Type: 0
+    - _Shape5Blend: 0.3
+    - _Shape5Metallic: 0
+    - _Shape5Op: 0
+    - _Shape5Override: 0
+    - _Shape5Round: 0
+    - _Shape5Smoothness: 0
+    - _Shape5Type: 0
+    - _Shape6Blend: 0.3
+    - _Shape6Metallic: 0
+    - _Shape6Op: 0
+    - _Shape6Override: 0
+    - _Shape6Round: 0
+    - _Shape6Smoothness: 0
+    - _Shape6Type: 0
+    - _Shape7Blend: 0.3
+    - _Shape7Metallic: 0
+    - _Shape7Op: 0
+    - _Shape7Override: 0
+    - _Shape7Round: 0
+    - _Shape7Smoothness: 0
+    - _Shape7Type: 0
+    - _Shape8Blend: 0.3
+    - _Shape8Metallic: 0
+    - _Shape8Op: 0
+    - _Shape8Override: 0
+    - _Shape8Round: 0
+    - _Shape8Smoothness: 0
+    - _Shape8Type: 0
+    - _Shape9Blend: 0.3
+    - _Shape9Metallic: 0
+    - _Shape9Op: 0
+    - _Shape9Override: 0
+    - _Shape9Round: 0
+    - _Shape9Smoothness: 0
+    - _Shape9Type: 0
+    - _Smoothness: 0
+    - _SurfaceEps: 0.001
+    - _TexBlend: 1
+    - _TexMode: 0
+    - _TexTriSharp: 4
+    - _UseShapeOverrides: 1
+    m_Colors:
+    - _AmbientColor: {r: 0.37050554, g: 0.37050554, b: 0.4339623, a: 1}
+    - _BoundsCenter: {r: 0, g: 0, b: 0, a: 0}
+    - _LightDir: {r: 0, g: 1, b: 0, a: 0}
+    - _ReflectionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Shape0Color: {r: 1, g: 0, b: 0, a: 1}
+    - _Shape0Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape0Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape0Size: {r: 0.16666667, g: 0.5, b: 0.5, a: 0}
+    - _Shape10Color: {r: 0.7, g: 0.19999996, b: 0.9, a: 1}
+    - _Shape10Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape10Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape10Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape11Color: {r: 0.9, g: 0.5, b: 0.6, a: 1}
+    - _Shape11Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape11Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape11Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape12Color: {r: 0.5, g: 0.9, b: 0.29999998, a: 1}
+    - _Shape12Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape12Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape12Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape13Color: {r: 0.29999998, g: 0.39999998, b: 0.9, a: 1}
+    - _Shape13Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape13Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape13Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape14Color: {r: 0.9, g: 0.8, b: 0.7, a: 1}
+    - _Shape14Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape14Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape14Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape1Color: {r: 1, g: 0, b: 0, a: 1}
+    - _Shape1Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape1Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape1Size: {r: 0.5, g: 0.1666667, b: 0.5, a: 0}
+    - _Shape2Color: {r: 1, g: 0, b: 0, a: 1}
+    - _Shape2Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape2Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape2Size: {r: 0.5, g: 0.5, b: 0.1666667, a: 0}
+    - _Shape3Color: {r: 1, g: 0, b: 0, a: 1}
+    - _Shape3Mirror: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape3Pos: {r: 0.33333, g: 0.33333, b: 0.33333, a: 0}
+    - _Shape3Size: {r: 0.16666667, g: 0.16666667, b: 0.16666667, a: 0}
+    - _Shape4Color: {r: 0.29999998, g: 0.9, b: 0.5, a: 1}
+    - _Shape4Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape4Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape4Size: {r: 0.5, g: 0.5, b: 0.5, a: 0}
+    - _Shape5Color: {r: 1, g: 0.9, b: 0.39999998, a: 1}
+    - _Shape5Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape5Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape5Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape6Color: {r: 1, g: 0.39999998, b: 0.39999998, a: 1}
+    - _Shape6Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape6Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape6Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape7Color: {r: 0.39999998, g: 0.8, b: 1, a: 1}
+    - _Shape7Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape7Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape7Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape8Color: {r: 0.9, g: 0.6, b: 0.19999996, a: 1}
+    - _Shape8Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape8Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape8Size: {r: 1, g: 1, b: 1, a: 0}
+    - _Shape9Color: {r: 0.19999996, g: 0.8, b: 0.9, a: 1}
+    - _Shape9Mirror: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape9Pos: {r: 0, g: 0, b: 0, a: 0}
+    - _Shape9Size: {r: 1, g: 1, b: 1, a: 0}
+    - _SkyBottomColor: {r: 0.7, g: 0.85, b: 1, a: 1}
+    - _SkyTopColor: {r: 0.09999997, g: 0.19999996, b: 0.5, a: 1}
+    - _TexColor: {r: 1, g: 0, b: 0, a: 1}
+    - _TexOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _TexScroll: {r: 0, g: 0, b: 0, a: 0}
+    - _TexTiling: {r: 1, g: 1, b: 1, a: 0}
+    - _TexTriOffset: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

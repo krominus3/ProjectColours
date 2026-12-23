@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6818133555979478276}
   - component: {fileID: 2199171990362430063}
+  - component: {fileID: 4682177279183423469}
+  - component: {fileID: 1202599240116110374}
   m_Layer: 0
   m_Name: GB
   m_TagString: Untagged
@@ -51,6 +53,49 @@ MonoBehaviour:
   objectsToSave:
   - {fileID: 8386858764563329745}
   - {fileID: 3921126599149479244}
+  game: {fileID: 0}
+--- !u!65 &4682177279183423469
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3981777009067144185}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: -0.5}
+--- !u!65 &1202599240116110374
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3981777009067144185}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 2, z: 1}
+  m_Center: {x: 0, y: -1, z: 21.5}
 --- !u!1 &5556893224643619102
 GameObject:
   m_ObjectHideFlags: 0

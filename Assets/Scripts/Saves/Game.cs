@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Game : MonoBehaviour
 {
@@ -10,9 +11,15 @@ public class Game : MonoBehaviour
 
     [SerializeField] private SavePlayer playerPrefab;
     [SerializeField] private SaveBlock[] blocksPrefabs = new SaveBlock[10];
+    [SerializeField] private List<Level> levelsPrefabs = new List<Level>();
+
+    [SerializeField] private Transform levelsLink;
+
     [SerializeField] private bool update;
     [SerializeField] private List<SavePlayer> players = new List<SavePlayer>();
     [SerializeField] private List<Level> levels = new List<Level>();
+
+    public string curentLevel = "Hub";
 
     public IReadOnlyCollection<SavePlayer> Players => players;
     public IReadOnlyCollection<Level> Levels => levels;
@@ -49,7 +56,31 @@ public class Game : MonoBehaviour
                 level.InstantiateBlock(blockData,GetPrefab(blockData.Color));
         }
     }
-    
+
+    private Level level;
+    private LevelData levelData;
+
+    public void ResetLevel(List<LevelData> levelsData)
+    {
+        level = Levels.FirstOrDefault(level => level.name == curentLevel);
+        foreach(var obj in level.ObjectsToSave)
+            Destroy(obj.gameObject);
+        level.ClearList();
+
+        levelData = levelsData.FirstOrDefault(data => data.levelName == curentLevel);
+        
+        foreach (var blockData in levelData.blocks)
+            level.InstantiateBlock(blockData,GetPrefab(blockData.Color));
+
+        foreach (SavePlayer player in players)
+        {
+            var cc = player.transform.GetComponent<CharacterController>();
+            cc.enabled = false;
+            player.transform.position = level.transform.position + new Vector3(0,1,0);
+            cc.enabled = true;
+        }
+    }
+
     private SaveBlock GetPrefab(LensType type) => type switch
     {
         LensType.None => blocksPrefabs[0],

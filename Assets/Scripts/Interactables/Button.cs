@@ -13,23 +13,43 @@ public class PhysicButton : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") || other.CompareTag("Block"))
+        if (other.CompareTag("Player"))
         {
             targetPosition = new Vector3(0,-0.3f,0);
             isMoving = true;
             perform(true);
+            return;
+        }
+        if (other.CompareTag("Block"))
+        {
+            other.GetComponent<ColoredBlock>().lastButton = this;
+            targetPosition = new Vector3(0,-0.3f,0);
+            isMoving = true;
+            perform(true);
+            return;
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player") || other.CompareTag("Block"))
+        if (other.CompareTag("Player"))
         {
             targetPosition = new Vector3(0,0,0);
             isMoving = true;
             perform(false);
+            return;
+        }
+        if (other.CompareTag("Block"))
+        {
+            other.GetComponent<ColoredBlock>().lastButton = null;
+            targetPosition = new Vector3(0,0,0);
+            isMoving = true;
+            perform(false);
+            return;
         }
     }
+
+    public void resetDoor(Collider other) => OnTriggerExit(other);
 
     private void FixedUpdate() {
         if (mesh.transform.localPosition != targetPosition)

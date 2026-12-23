@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Collider))]
 public class ColoredBlock : MonoBehaviour
@@ -29,6 +30,7 @@ public class ColoredBlock : MonoBehaviour
     private GameObject _child;
 
     public bool isVisible;
+    public PhysicButton lastButton;
 
     private void Awake()
     {
@@ -45,6 +47,8 @@ public class ColoredBlock : MonoBehaviour
     {
         ApplyColor(baseColor, LensType.None);
     }
+    void OnBecameVisible() => isVisible = true;
+    void OnBecameInvisible() => isVisible = false;
 
     void OnBecameVisible() => isVisible = true;
     void OnBecameInvisible() => isVisible = true;
@@ -89,6 +93,11 @@ public class ColoredBlock : MonoBehaviour
         {
             behavior.OnColorChanged(currentColor);
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (lastButton != null) lastButton.resetDoor(transform.GetComponent<Collider>());
     }
 
     public Bounds GetBounds() => _rend != null ? _rend.bounds : new Bounds(transform.position, Vector3.one);
