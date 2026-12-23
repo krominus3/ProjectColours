@@ -49,9 +49,6 @@ public class ColoredBlock : MonoBehaviour
     }
     void OnBecameVisible() => isVisible = true;
     void OnBecameInvisible() => isVisible = false;
-
-    void OnBecameVisible() => isVisible = true;
-    void OnBecameInvisible() => isVisible = true;
     public void ReactToLens(LensType lensColor)
     {
         LensType newColor = mixTable != null ? mixTable.Mix(baseColor, lensColor) : baseColor;
