@@ -23,11 +23,13 @@ public class ColoredBlock : MonoBehaviour
     public GameObject Trigger => trigger;
 
     [SerializeField] private LensMixTable mixTable;
+    [SerializeField] private Material[] materials;
 
     private Collider _col;
-    private Renderer _rend;
+    public Renderer _rend;
     private GameObject _child;
 
+    public bool isVisible;
     public PhysicButton lastButton;
 
     private void Awake()
@@ -45,6 +47,8 @@ public class ColoredBlock : MonoBehaviour
     {
         ApplyColor(baseColor, LensType.None);
     }
+    void OnBecameVisible() => isVisible = true;
+    void OnBecameInvisible() => isVisible = false;
 
     public void ReactToLens(LensType lensColor)
     {
@@ -58,8 +62,9 @@ public class ColoredBlock : MonoBehaviour
 
         bool isPassable = makePassable && (lensColor == baseColor) && (lensColor != LensType.None);
         //gameObject.SetActive(!isPassable);
+        _rend.material = materials[isPassable ? 1 : 0];
         if (_col != null) _col.enabled = !isPassable;
-        if (_rend != null) _rend.enabled = !isPassable;
+        // if (_rend != null) _rend.enabled = !isPassable;
         if (_child != null)
         {
             var childCol = _child.GetComponent<Collider>();
