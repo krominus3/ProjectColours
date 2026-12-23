@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Collider))]
 public class ColoredBlock : MonoBehaviour
@@ -23,10 +24,11 @@ public class ColoredBlock : MonoBehaviour
 
     [SerializeField] private LensMixTable mixTable;
 
-
     private Collider _col;
     private Renderer _rend;
     private GameObject _child;
+
+    public PhysicButton lastButton;
 
     private void Awake()
     {
@@ -84,6 +86,11 @@ public class ColoredBlock : MonoBehaviour
         {
             behavior.OnColorChanged(currentColor);
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (lastButton != null) lastButton.resetDoor(transform.GetComponent<Collider>());
     }
 
     public Bounds GetBounds() => _rend != null ? _rend.bounds : new Bounds(transform.position, Vector3.one);

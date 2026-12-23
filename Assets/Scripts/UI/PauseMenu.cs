@@ -12,6 +12,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private SaveLoadManager gameSaver;
     
     [SerializeField] private Button continueButton;
+    [SerializeField] private Button exitButton;
 
     [SerializeField] private Button saveMenuButton;
     [SerializeField] private Button loadMenuButton;
@@ -46,6 +47,8 @@ public class PauseMenu : MonoBehaviour
 
         saveInSlot += gameSaver.SaveData;
         loadFromSlot += gameSaver.LoadData;
+
+        exitButton.onClick.AddListener(Exit);
 
         saveButton1.onClick.AddListener(SaveSlot1);
         saveButton2.onClick.AddListener(SaveSlot2);
@@ -105,10 +108,7 @@ public class PauseMenu : MonoBehaviour
         cameraControl.enabled = !pauseMenu.activeInHierarchy;
     }
 
-    private void GetNumber()
-    {
-        
-    }
+    private void Exit() => Application.Quit();
 
     private void OpenLoadMenu()
     {

@@ -1608,32 +1608,46 @@
           "sqrMagnitude": 6562.25
         },
         "Scale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "BaseScale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "Dir": {
           "x": 0.0,
@@ -1690,32 +1704,46 @@
           "sqrMagnitude": 6725.25
         },
         "Scale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "BaseScale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "Dir": {
           "x": 0.0,
@@ -1772,32 +1800,46 @@
           "sqrMagnitude": 6890.25
         },
         "Scale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "BaseScale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "Dir": {
           "x": 0.0,
@@ -1908,60 +1950,88 @@
       },
       {
         "Position": {
-          "x": -2.0,
+          "x": -1.33333337,
           "y": -0.5,
           "z": 81.0,
           "normalized": {
-            "x": -0.0246833656,
-            "y": -0.0061708414,
-            "z": 0.9996763,
-            "magnitude": 1.0,
-            "sqrMagnitude": 1.0
+            "x": -0.0164583623,
+            "y": -0.00617188541,
+            "z": 0.999845445,
+            "normalized": {
+              "x": -0.0164583642,
+              "y": -0.006171886,
+              "z": 0.9998455,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 81.02623,
-          "sqrMagnitude": 6565.25
+          "magnitude": 81.01252,
+          "sqrMagnitude": 6563.028
         },
         "TargetPosition": {
-          "x": -2.0,
+          "x": -1.33333337,
           "y": -0.5,
           "z": 81.0,
           "normalized": {
-            "x": -0.0246833656,
-            "y": -0.0061708414,
-            "z": 0.9996763,
-            "magnitude": 1.0,
-            "sqrMagnitude": 1.0
+            "x": -0.0164583623,
+            "y": -0.00617188541,
+            "z": 0.999845445,
+            "normalized": {
+              "x": -0.0164583642,
+              "y": -0.006171886,
+              "z": 0.9998455,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 81.02623,
-          "sqrMagnitude": 6565.25
+          "magnitude": 81.01252,
+          "sqrMagnitude": 6563.028
         },
         "Scale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "BaseScale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "Dir": {
           "x": 0.0,
@@ -1990,60 +2060,88 @@
       },
       {
         "Position": {
-          "x": -2.0,
+          "x": -1.33333337,
           "y": -0.5,
           "z": 82.0,
           "normalized": {
-            "x": -0.02438254,
-            "y": -0.006095635,
-            "z": 0.999684155,
-            "magnitude": 1.0,
-            "sqrMagnitude": 1.00000012
+            "x": -0.01625771,
+            "y": -0.00609664153,
+            "z": 0.9998492,
+            "normalized": {
+              "x": -0.0162577126,
+              "y": -0.006096642,
+              "z": 0.99984926,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 82.02591,
-          "sqrMagnitude": 6728.25
+          "magnitude": 82.01237,
+          "sqrMagnitude": 6726.028
         },
         "TargetPosition": {
-          "x": -2.0,
+          "x": -1.33333337,
           "y": -0.5,
           "z": 82.0,
           "normalized": {
-            "x": -0.02438254,
-            "y": -0.006095635,
-            "z": 0.999684155,
-            "magnitude": 1.0,
-            "sqrMagnitude": 1.00000012
+            "x": -0.01625771,
+            "y": -0.00609664153,
+            "z": 0.9998492,
+            "normalized": {
+              "x": -0.0162577126,
+              "y": -0.006096642,
+              "z": 0.99984926,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 82.02591,
-          "sqrMagnitude": 6728.25
+          "magnitude": 82.01237,
+          "sqrMagnitude": 6726.028
         },
         "Scale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "BaseScale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "Dir": {
           "x": 0.0,
@@ -2072,60 +2170,74 @@
       },
       {
         "Position": {
-          "x": -2.0,
+          "x": -1.33333337,
           "y": -0.5,
           "z": 83.0,
           "normalized": {
-            "x": -0.0240889564,
-            "y": -0.006022239,
-            "z": 0.9996917,
+            "x": -0.0160618946,
+            "y": -0.00602321,
+            "z": 0.999852836,
             "magnitude": 1.0,
-            "sqrMagnitude": 1.00000012
+            "sqrMagnitude": 0.99999994
           },
-          "magnitude": 83.0256,
-          "sqrMagnitude": 6893.25
+          "magnitude": 83.0122147,
+          "sqrMagnitude": 6891.028
         },
         "TargetPosition": {
-          "x": -2.0,
+          "x": -1.33333337,
           "y": -0.5,
           "z": 83.0,
           "normalized": {
-            "x": -0.0240889564,
-            "y": -0.006022239,
-            "z": 0.9996917,
+            "x": -0.0160618946,
+            "y": -0.00602321,
+            "z": 0.999852836,
             "magnitude": 1.0,
-            "sqrMagnitude": 1.00000012
+            "sqrMagnitude": 0.99999994
           },
-          "magnitude": 83.0256,
-          "sqrMagnitude": 6893.25
+          "magnitude": 83.0122147,
+          "sqrMagnitude": 6891.028
         },
         "Scale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "BaseScale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "Dir": {
           "x": 0.0,
@@ -2154,224 +2266,266 @@
       },
       {
         "Position": {
-          "x": 0.0,
+          "x": -0.666666746,
           "y": -0.5,
           "z": 81.0,
           "normalized": {
-            "x": 0.0,
-            "y": -0.006172722,
-            "z": 0.999981,
+            "x": -0.008230018,
+            "y": -0.00617251266,
+            "z": 0.9999471,
             "magnitude": 1.0,
-            "sqrMagnitude": 1.00000012
+            "sqrMagnitude": 1.0
           },
-          "magnitude": 81.00154,
-          "sqrMagnitude": 6561.25
+          "magnitude": 81.00429,
+          "sqrMagnitude": 6561.69434
         },
         "TargetPosition": {
-          "x": 0.0,
+          "x": -0.666666746,
           "y": -0.5,
           "z": 81.0,
           "normalized": {
+            "x": -0.008230018,
+            "y": -0.00617251266,
+            "z": 0.9999471,
+            "magnitude": 1.0,
+            "sqrMagnitude": 1.0
+          },
+          "magnitude": 81.00429,
+          "sqrMagnitude": 6561.69434
+        },
+        "Scale": {
+          "x": 0.3333,
+          "y": 1.0,
+          "z": 1.0,
+          "normalized": {
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
+          },
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
+        },
+        "BaseScale": {
+          "x": 0.3333,
+          "y": 1.0,
+          "z": 1.0,
+          "normalized": {
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
+          },
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
+        },
+        "Dir": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0,
+          "eulerAngles": {
             "x": 0.0,
-            "y": -0.006172722,
-            "z": 0.999981,
+            "y": 0.0,
+            "z": 0.0,
+            "magnitude": 0.0,
+            "sqrMagnitude": 0.0
+          }
+        },
+        "IsActiveDir": true,
+        "IsActiveSize": true,
+        "InOut": false,
+        "Color": 7
+      },
+      {
+        "Position": {
+          "x": -0.666666746,
+          "y": -0.5,
+          "z": 82.0,
+          "normalized": {
+            "x": -0.008129663,
+            "y": -0.006097246,
+            "z": 0.9999484,
+            "magnitude": 1.0,
+            "sqrMagnitude": 1.0
+          },
+          "magnitude": 82.0042343,
+          "sqrMagnitude": 6724.69434
+        },
+        "TargetPosition": {
+          "x": -0.666666746,
+          "y": -0.5,
+          "z": 82.0,
+          "normalized": {
+            "x": -0.008129663,
+            "y": -0.006097246,
+            "z": 0.9999484,
+            "magnitude": 1.0,
+            "sqrMagnitude": 1.0
+          },
+          "magnitude": 82.0042343,
+          "sqrMagnitude": 6724.69434
+        },
+        "Scale": {
+          "x": 0.3333,
+          "y": 1.0,
+          "z": 1.0,
+          "normalized": {
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
+          },
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
+        },
+        "BaseScale": {
+          "x": 0.3333,
+          "y": 1.0,
+          "z": 1.0,
+          "normalized": {
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
+          },
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
+        },
+        "Dir": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.0
+        },
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0,
+          "eulerAngles": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "magnitude": 0.0,
+            "sqrMagnitude": 0.0
+          }
+        },
+        "IsActiveDir": true,
+        "IsActiveSize": true,
+        "InOut": false,
+        "Color": 7
+      },
+      {
+        "Position": {
+          "x": -0.666666746,
+          "y": -0.5,
+          "z": 83.0,
+          "normalized": {
+            "x": -0.008031725,
+            "y": -0.006023793,
+            "z": 0.999949634,
             "magnitude": 1.0,
             "sqrMagnitude": 1.00000012
           },
-          "magnitude": 81.00154,
-          "sqrMagnitude": 6561.25
-        },
-        "Scale": {
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0,
-          "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
-          },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
-        },
-        "BaseScale": {
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0,
-          "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
-          },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
-        },
-        "Dir": {
-          "x": 0.0,
-          "y": 1.0,
-          "z": 0.0,
-          "magnitude": 1.0,
-          "sqrMagnitude": 1.0
-        },
-        "Rotation": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0,
-          "w": 1.0,
-          "eulerAngles": {
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.0,
-            "magnitude": 0.0,
-            "sqrMagnitude": 0.0
-          }
-        },
-        "IsActiveDir": true,
-        "IsActiveSize": true,
-        "InOut": false,
-        "Color": 7
-      },
-      {
-        "Position": {
-          "x": 0.0,
-          "y": -0.5,
-          "z": 82.0,
-          "normalized": {
-            "x": 0.0,
-            "y": -0.00609744759,
-            "z": 0.9999814,
-            "magnitude": 1.0,
-            "sqrMagnitude": 1.0
-          },
-          "magnitude": 82.0015259,
-          "sqrMagnitude": 6724.25
+          "magnitude": 83.00418,
+          "sqrMagnitude": 6889.69434
         },
         "TargetPosition": {
-          "x": 0.0,
-          "y": -0.5,
-          "z": 82.0,
-          "normalized": {
-            "x": 0.0,
-            "y": -0.00609744759,
-            "z": 0.9999814,
-            "magnitude": 1.0,
-            "sqrMagnitude": 1.0
-          },
-          "magnitude": 82.0015259,
-          "sqrMagnitude": 6724.25
-        },
-        "Scale": {
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0,
-          "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
-          },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
-        },
-        "BaseScale": {
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0,
-          "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
-          },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
-        },
-        "Dir": {
-          "x": 0.0,
-          "y": 1.0,
-          "z": 0.0,
-          "magnitude": 1.0,
-          "sqrMagnitude": 1.0
-        },
-        "Rotation": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0,
-          "w": 1.0,
-          "eulerAngles": {
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.0,
-            "magnitude": 0.0,
-            "sqrMagnitude": 0.0
-          }
-        },
-        "IsActiveDir": true,
-        "IsActiveSize": true,
-        "InOut": false,
-        "Color": 7
-      },
-      {
-        "Position": {
-          "x": 0.0,
+          "x": -0.666666746,
           "y": -0.5,
           "z": 83.0,
           "normalized": {
-            "x": 0.0,
-            "y": -0.006023987,
-            "z": 0.9999819,
+            "x": -0.008031725,
+            "y": -0.006023793,
+            "z": 0.999949634,
             "magnitude": 1.0,
-            "sqrMagnitude": 1.0
+            "sqrMagnitude": 1.00000012
           },
-          "magnitude": 83.0015,
-          "sqrMagnitude": 6889.25
-        },
-        "TargetPosition": {
-          "x": 0.0,
-          "y": -0.5,
-          "z": 83.0,
-          "normalized": {
-            "x": 0.0,
-            "y": -0.006023987,
-            "z": 0.9999819,
-            "magnitude": 1.0,
-            "sqrMagnitude": 1.0
-          },
-          "magnitude": 83.0015,
-          "sqrMagnitude": 6889.25
+          "magnitude": 83.00418,
+          "sqrMagnitude": 6889.69434
         },
         "Scale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "BaseScale": {
-          "x": 1.0,
+          "x": 0.3333,
           "y": 1.0,
           "z": 1.0,
           "normalized": {
-            "x": 0.577350259,
-            "y": 0.577350259,
-            "z": 0.577350259,
-            "magnitude": 1.0,
-            "sqrMagnitude": 0.99999994
+            "x": 0.229393989,
+            "y": 0.6882508,
+            "z": 0.6882508,
+            "normalized": {
+              "x": 0.229394,
+              "y": 0.68825084,
+              "z": 0.68825084,
+              "magnitude": 1.0,
+              "sqrMagnitude": 1.0
+            },
+            "magnitude": 0.99999994,
+            "sqrMagnitude": 0.9999999
           },
-          "magnitude": 1.73205078,
-          "sqrMagnitude": 3.0
+          "magnitude": 1.4529587,
+          "sqrMagnitude": 2.111089
         },
         "Dir": {
           "x": 0.0,
