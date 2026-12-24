@@ -59,6 +59,26 @@ MonoBehaviour:
     m_Key: press_one
     m_Metadata:
       m_Items: []
+  - m_Id: 6199275141718016
+    m_Key: music_volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6200019584540672
+    m_Key: sounds_volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6200143085821952
+    m_Key: sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6200273016971264
+    m_Key: fov
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6201227061747712
+    m_Key: settings
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

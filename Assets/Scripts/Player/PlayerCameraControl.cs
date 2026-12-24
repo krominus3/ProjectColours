@@ -53,4 +53,14 @@ public class PlayerCameraControl : MonoBehaviour
         _xRotation = Mathf.Clamp(_xRotation, -maxLookAngle, maxLookAngle);
         cameraPivot.localRotation = Quaternion.Euler(_xRotation, 0f, 0f);
     }
+
+    public void SetSensitivity(float value)
+    {
+        mouseSensitivity = value;
+    }
+
+    public float GetSensitivity()
+    {
+        return mouseSensitivity;
+    }
 }

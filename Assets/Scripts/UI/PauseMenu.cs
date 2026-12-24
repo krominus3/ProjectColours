@@ -14,6 +14,10 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private Button continueButton;
     [SerializeField] private Button exitButton;
 
+    [SerializeField] private GameObject settingsMenu;
+    [SerializeField] private Button settingsMenuButton;
+    [SerializeField] private Button settingsBackButton;
+
     [SerializeField] private Button saveMenuButton;
     [SerializeField] private Button loadMenuButton;
     [SerializeField] private Button backButton;
@@ -32,6 +36,7 @@ public class PauseMenu : MonoBehaviour
     private void Awake() {
         if(gameSaver == null) gameSaver = FindAnyObjectByType<SaveLoadManager>();
         pauseMenu.SetActive(false);
+        settingsMenu.SetActive(false);
         saveMenu.SetActive(false);
         pauseAction.action.performed += PauseAction;
     }
@@ -41,6 +46,9 @@ public class PauseMenu : MonoBehaviour
         pauseAction.action.performed += PauseAction;
 
         continueButton.onClick.AddListener(Pause);
+
+        settingsMenuButton.onClick.AddListener(OpenSettings);
+        settingsBackButton.onClick.AddListener(CloseSettings);
 
         saveMenuButton.onClick.AddListener(OpenSaveMenu);
         loadMenuButton.onClick.AddListener(OpenLoadMenu);
@@ -63,6 +71,9 @@ public class PauseMenu : MonoBehaviour
         pauseAction.action.performed -= PauseAction;
 
         continueButton.onClick.RemoveListener(Pause);
+
+        settingsMenuButton.onClick.RemoveListener(OpenSettings);
+        settingsBackButton.onClick.RemoveListener(CloseSettings);
 
         saveMenuButton.onClick.RemoveListener(OpenSaveMenu);
         loadMenuButton.onClick.RemoveListener(OpenLoadMenu);
@@ -101,11 +112,25 @@ public class PauseMenu : MonoBehaviour
     private void Pause()
     {
         pauseMenu.SetActive(!pauseMenu.activeInHierarchy);
+        settingsMenu.SetActive(false);
         saveMenu.SetActive(false);
         Time.timeScale = pauseMenu.activeInHierarchy? 0 : 1;
         Cursor.lockState = pauseMenu.activeInHierarchy? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = pauseMenu.activeInHierarchy;
         cameraControl.enabled = !pauseMenu.activeInHierarchy;
+    }
+
+    private void OpenSettings()
+    {
+        pauseMenu.SetActive(false);
+        saveMenu.SetActive(false);
+        settingsMenu.SetActive(true);
+    }
+
+    private void CloseSettings()
+    {
+        settingsMenu.SetActive(false);
+        pauseMenu.SetActive(true);
     }
 
     private void Exit() => Application.Quit();

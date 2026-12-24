@@ -66,6 +66,26 @@ MonoBehaviour:
     m_Localized: "Press one \n1\nto equip\nred lens\n"
     m_Metadata:
       m_Items: []
+  - m_Id: 6199275141718016
+    m_Localized: Music volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6200019584540672
+    m_Localized: Sounds volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6200143085821952
+    m_Localized: Sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6200273016971264
+    m_Localized: FOV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6201227061747712
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
