@@ -9,6 +9,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float speed = 5f;
     [SerializeField] private float gravity = -9.81f;
     [SerializeField] private float jumpHeight = 2f;
+    [SerializeField] private float coyoteTime = 0.15f;
+
 
     [Header("InputsControllers")]
     [SerializeField] private InputActionReference moveAction;
@@ -23,6 +25,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 velocity;
     private bool isGrounded;
     private bool onGreen;
+    private float _coyoteTimeCounter;
 
     // Счётчик дополнительных прыжков
     private bool _extraJump = false;
@@ -79,6 +82,15 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         isGrounded = controller.isGrounded;
+
+        if (isGrounded)
+        {
+            _coyoteTimeCounter = coyoteTime;
+        }
+        else
+        {
+            _coyoteTimeCounter -= Time.deltaTime;
+        }
 
         if (isGrounded && !onGreen)
         {
@@ -145,19 +157,23 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnJumpPerformed(InputAction.CallbackContext context)
     {
-        if (isGrounded)
+        if (_coyoteTimeCounter > 0f)
         {
-            // Обычный прыжок
+            // Обычный прыжок или прыжок по койот-тайму
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+
+            _coyoteTimeCounter = 0f;
+
             AudioManager.Instance.PlaySound("Jump");
         }
-        else if (_ExtraJump == true)
+        else if (_ExtraJump)
         {
-            // Дополнительный прыжок (зелёный блок)
+            // Дополнительный прыжок
             _ExtraJump = false;
             LastExtraJumpUseTime = Time.time;
 
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+
             AudioManager.Instance.PlaySound("Jump2");
         }
     }
