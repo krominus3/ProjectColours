@@ -86,6 +86,10 @@ MonoBehaviour:
     m_Localized: Settings
     m_Metadata:
       m_Items: []
+  - m_Id: 6220921344876544
+    m_Localized: New game
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

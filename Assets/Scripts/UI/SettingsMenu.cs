@@ -22,6 +22,15 @@ public class SettingsMenu : MonoBehaviour
 
     private void Start()
     {
+        if (settingsManager == null)
+            settingsManager = GameSettingsManager.Instance;
+
+        if (settingsManager == null)
+        {
+            Debug.LogError("GameSettingsManager не найден!");
+            return;
+        }
+
         // Диапазоны
         musicSlider.minValue = 0f;
         musicSlider.maxValue = 100f;
@@ -39,13 +48,12 @@ public class SettingsMenu : MonoBehaviour
         fovSlider.maxValue = 120f;
         fovSlider.wholeNumbers = true;
 
-        // Загружаем значения в Slider
+        // Загружаем значения
         musicSlider.SetValueWithoutNotify(settingsManager.MusicVolume);
         sfxSlider.SetValueWithoutNotify(settingsManager.SFXVolume);
         sensitivitySlider.SetValueWithoutNotify(settingsManager.Sensitivity);
         fovSlider.SetValueWithoutNotify(settingsManager.FOV);
 
-        // Обновляем текст
         UpdateSliderTexts();
 
         // Подписки

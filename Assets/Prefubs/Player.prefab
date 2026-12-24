@@ -457,7 +457,6 @@ GameObject:
   - component: {fileID: 3504186959421744432}
   - component: {fileID: 720171931386050558}
   - component: {fileID: 7572856096699830857}
-  - component: {fileID: 3964366816449361866}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -583,20 +582,6 @@ MonoBehaviour:
   saveButton1: {fileID: 8344911358050781783}
   saveButton2: {fileID: 8126185329114739371}
   saveButton3: {fileID: 7132746648454142182}
---- !u!114 &3964366816449361866
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 837891046719945902}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c56c71d77f471e64aa80cb80c34cb675, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameSettingsManager
-  cameraControl: {fileID: 8770643540945858263}
-  playerCamera: {fileID: 2844748139136127720}
 --- !u!1 &979612566971257628
 GameObject:
   m_ObjectHideFlags: 0
@@ -1347,7 +1332,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4306eae98822bd046a9ac17500ef2b6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsMenu
-  settingsManager: {fileID: 3964366816449361866}
+  settingsManager: {fileID: 0}
   musicSlider: {fileID: 4804732081536024457}
   sfxSlider: {fileID: 1257849927315881011}
   sensitivitySlider: {fileID: 6102563774481841780}
@@ -7500,6 +7485,7 @@ MonoBehaviour:
   speed: 5
   gravity: -9.81
   jumpHeight: 1.25
+  coyoteTime: 0.15
   moveAction: {fileID: 2251658526923895391, guid: 69997a77ddaa2da4eb39704882482b2c, type: 3}
   jumpAction: {fileID: 7754838677229466226, guid: 69997a77ddaa2da4eb39704882482b2c, type: 3}
   groundCheckDistance: 0.2

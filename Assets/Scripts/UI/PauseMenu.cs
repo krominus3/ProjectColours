@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
@@ -133,7 +134,7 @@ public class PauseMenu : MonoBehaviour
         pauseMenu.SetActive(true);
     }
 
-    private void Exit() => Application.Quit();
+    private void Exit() => SceneManager.LoadScene("MainMenu");
 
     private void OpenLoadMenu()
     {
