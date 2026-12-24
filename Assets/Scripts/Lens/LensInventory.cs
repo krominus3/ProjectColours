@@ -23,7 +23,7 @@ public class LensInventory : MonoBehaviour
 
     public void Equip(LensData lens)
     {
-
+        AudioManager.Instance.PlaySound("LensOn");
         if (_equipped.Contains(lens)) return;
 
 
@@ -33,6 +33,7 @@ public class LensInventory : MonoBehaviour
 
     public void Unequip(LensData lens)
     {
+        AudioManager.Instance.PlaySound("LensOff");
         if (_equipped.Remove(lens))
         {
             Recalculate();

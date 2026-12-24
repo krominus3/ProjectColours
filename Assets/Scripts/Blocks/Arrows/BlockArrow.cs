@@ -51,6 +51,7 @@ public abstract class BlockArrow : MonoBehaviour
     //Нажатие игрока на стрелку
     public void Interact(Vector3 hitPoint)
     {
+        AudioManager.Instance.PlaySound("OnUse");
         if (!isActive) return;
         if (InteractionBlocked != null && InteractionBlocked()) return;
         OnInteract(hitPoint);

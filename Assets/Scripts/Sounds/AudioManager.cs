@@ -243,7 +243,7 @@ public class AudioManager : MonoBehaviour
             StopCoroutine(musicFadeCoroutine);
 
         musicSource.clip = clip;
-        musicSource.volume = 1f;
+        musicSource.volume = 0.2f;
         musicSource.Play();
 
         if (fadeDuration > 0f)
@@ -333,6 +333,7 @@ public class AudioManager : MonoBehaviour
 
     private IEnumerator FadeIn(float duration)
     {
+        float currentVolume = musicSource.volume;
         musicSource.volume = 0f;
 
         float timer = 0f;
@@ -343,14 +344,14 @@ public class AudioManager : MonoBehaviour
 
             musicSource.volume = Mathf.Lerp(
                 0f,
-                1f,
+                currentVolume,
                 timer / duration
             );
 
             yield return null;
         }
 
-        musicSource.volume = 1f;
+        musicSource.volume = currentVolume;
     }
 
     private IEnumerator FadeOut(float duration)

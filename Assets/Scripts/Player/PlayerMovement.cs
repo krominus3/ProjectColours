@@ -149,6 +149,7 @@ public class PlayerMovement : MonoBehaviour
         {
             // Обычный прыжок
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            AudioManager.Instance.PlaySound("Jump");
         }
         else if (_ExtraJump == true)
         {
@@ -157,6 +158,7 @@ public class PlayerMovement : MonoBehaviour
             LastExtraJumpUseTime = Time.time;
 
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            AudioManager.Instance.PlaySound("Jump2");
         }
     }
 
