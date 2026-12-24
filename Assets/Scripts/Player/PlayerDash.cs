@@ -117,6 +117,7 @@ public class PlayerDash : MonoBehaviour
     {
         if (!_CanDash || _isDashing || _cooldownTimeLeft > 0f) return;
 
+        AudioManager.Instance.PlaySound("Dash");
         // 1. ���������� ������������ �������� � PlayerMovement
         var movement = GetComponent<PlayerMovement>();
         if (movement != null)
