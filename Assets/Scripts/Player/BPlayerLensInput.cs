@@ -81,8 +81,6 @@ public class BPlayerLensInput : MonoBehaviour
         else
         {
             inventory.Equip(lens);
-            inventory.UnlockLens(LensType.Green, true);
-            inventory.UnlockLens(LensType.Blue, true);
         }
     }
 }
