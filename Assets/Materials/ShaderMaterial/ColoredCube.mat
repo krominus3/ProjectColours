@@ -162,7 +162,6 @@ Material:
     - _Shape9Round: 0
     - _Shape9Smoothness: 0
     - _Shape9Type: 0
-    - _ShapeCount: 4
     - _Smoothness: 0
     - _SurfaceEps: 0.001
     - _TexBlend: 1
@@ -174,10 +173,9 @@ Material:
     - _BoundsCenter: {r: 0, g: 0, b: 0, a: 0}
     - _LightDir: {r: 0, g: 1, b: 0, a: 0}
     - _ReflectionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Shape0Color: {r: 1, g: 1, b: 0, a: 1}
+    - _Shape0Color: {r: 1, g: 0, b: 0, a: 1}
     - _Shape0Mirror: {r: 0, g: 0, b: 0, a: 0}
     - _Shape0Pos: {r: 0, g: 0, b: 0, a: 0}
-    - _Shape0Rot: {r: 1, g: 4, b: 4, a: 0}
     - _Shape0Size: {r: 0.16666667, g: 0.5, b: 0.5, a: 0}
     - _Shape10Color: {r: 0.7, g: 0.19999996, b: 0.9, a: 1}
     - _Shape10Mirror: {r: 0, g: 0, b: 0, a: 0}
@@ -199,35 +197,29 @@ Material:
     - _Shape14Mirror: {r: 0, g: 0, b: 0, a: 0}
     - _Shape14Pos: {r: 0, g: 0, b: 0, a: 0}
     - _Shape14Size: {r: 1, g: 1, b: 1, a: 0}
-    - _Shape1Color: {r: 1, g: 1, b: 0, a: 1}
+    - _Shape1Color: {r: 1, g: 0, b: 0, a: 1}
     - _Shape1Mirror: {r: 0, g: 0, b: 0, a: 0}
     - _Shape1Pos: {r: 0, g: 0, b: 0, a: 0}
-    - _Shape1Rot: {r: 1, g: 1, b: 1, a: 0}
     - _Shape1Size: {r: 0.5, g: 0.1666667, b: 0.5, a: 0}
-    - _Shape2Color: {r: 1, g: 1, b: 0, a: 1}
+    - _Shape2Color: {r: 1, g: 0, b: 0, a: 1}
     - _Shape2Mirror: {r: 0, g: 0, b: 0, a: 0}
     - _Shape2Pos: {r: 0, g: 0, b: 0, a: 0}
-    - _Shape2Rot: {r: 1, g: 1, b: 1, a: 0}
     - _Shape2Size: {r: 0.5, g: 0.5, b: 0.1666667, a: 0}
-    - _Shape3Color: {r: 1, g: 1, b: 0, a: 1}
+    - _Shape3Color: {r: 1, g: 0, b: 0, a: 1}
     - _Shape3Mirror: {r: 1, g: 1, b: 1, a: 0}
     - _Shape3Pos: {r: 0.33333, g: 0.33333, b: 0.33333, a: 0}
-    - _Shape3Rot: {r: 1, g: 1, b: 1, a: 0}
     - _Shape3Size: {r: 0.16666667, g: 0.16666667, b: 0.16666667, a: 0}
     - _Shape4Color: {r: 0.29999998, g: 0.9, b: 0.5, a: 1}
     - _Shape4Mirror: {r: 0, g: 0, b: 0, a: 0}
     - _Shape4Pos: {r: 0, g: 0, b: 0, a: 0}
-    - _Shape4Rot: {r: 1, g: 1, b: 1, a: 0}
     - _Shape4Size: {r: 0.5, g: 0.5, b: 0.5, a: 0}
     - _Shape5Color: {r: 1, g: 0.9, b: 0.39999998, a: 1}
     - _Shape5Mirror: {r: 0, g: 0, b: 0, a: 0}
     - _Shape5Pos: {r: 0, g: 0, b: 0, a: 0}
-    - _Shape5Rot: {r: 1, g: 1, b: 1, a: 0}
     - _Shape5Size: {r: 1, g: 1, b: 1, a: 0}
     - _Shape6Color: {r: 1, g: 0.39999998, b: 0.39999998, a: 1}
     - _Shape6Mirror: {r: 0, g: 0, b: 0, a: 0}
     - _Shape6Pos: {r: 0, g: 0, b: 0, a: 0}
-    - _Shape6Rot: {r: 1, g: 1, b: 1, a: 0}
     - _Shape6Size: {r: 1, g: 1, b: 1, a: 0}
     - _Shape7Color: {r: 0.39999998, g: 0.8, b: 1, a: 1}
     - _Shape7Mirror: {r: 0, g: 0, b: 0, a: 0}
