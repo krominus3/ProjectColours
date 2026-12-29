@@ -1432,7 +1432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LensSlotUI
   lens: {fileID: 11400000, guid: 7b81387f847fe0b45a00c86409e64052, type: 2}
-  inventory: {fileID: 0}
+  inventory: {fileID: 5796110037063344749}
   slotImage: {fileID: 3895338562343002013}
   uiColors: {fileID: 11400000, guid: d3e910b443979ee46ad3187bd20fa897, type: 2}
 --- !u!1 &2509895811240576186
@@ -2952,7 +2952,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d95ffb80397fb447a5530db52185fa0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JumpSlotUI
-  movement: {fileID: 0}
+  movement: {fileID: 7328686931467306878}
   slot: {fileID: 4561472942730144708}
   icon: {fileID: 4716865498525689362}
   toolTip: {fileID: 5600250506244232372}
@@ -8301,7 +8301,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LensSlotUI
   lens: {fileID: 11400000, guid: 26928ad6feccbbf4e81febba83e261be, type: 2}
-  inventory: {fileID: 0}
+  inventory: {fileID: 5796110037063344749}
   slotImage: {fileID: 7745004045008879271}
   uiColors: {fileID: 11400000, guid: d3e910b443979ee46ad3187bd20fa897, type: 2}
 --- !u!1 &8643543483241508799
@@ -8607,7 +8607,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LensSlotUI
   lens: {fileID: 11400000, guid: de827a45580ae3043a934f342b416533, type: 2}
-  inventory: {fileID: 0}
+  inventory: {fileID: 5796110037063344749}
   slotImage: {fileID: 8732221808998945676}
   uiColors: {fileID: 11400000, guid: d3e910b443979ee46ad3187bd20fa897, type: 2}
 --- !u!1 &8701109548193280720
@@ -9128,7 +9128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 691b9b4039817af4db725935517b4209, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DashSlotUI
-  dash: {fileID: 0}
+  dash: {fileID: 5584517439869977726}
   slot: {fileID: 5910597502344588764}
   icon: {fileID: 8709737313554120094}
   toolTip: {fileID: 2661535807970804683}

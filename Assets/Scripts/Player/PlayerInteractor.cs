@@ -45,6 +45,7 @@ public class PlayerInteractor : MonoBehaviour
             Collider col = _hits[i].collider;
             if (col.transform.IsChildOf(transform)) continue;
             if (col.GetComponentInParent<BlockArrow>() != null) continue;
+            if (col.GetComponentInParent<GetLens>() != null) col.GetComponentInParent<GetLens>().UnlockLens();
             if (col.isTrigger) continue;
 
             solidDistance = _hits[i].distance;

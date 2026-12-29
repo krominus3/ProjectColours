@@ -23,7 +23,7 @@ public class PhysicButton : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.CompareTag("Block"))
         {
             if (other.CompareTag("Block")) other.GetComponent<ColoredBlock>().lastButton = null;
             targetPosition = new Vector3(0,0,0);
@@ -32,7 +32,10 @@ public class PhysicButton : MonoBehaviour
         }
     }
 
-    public void resetDoor(Collider other) => OnTriggerExit(other);
+    public void ResetDoor(Collider other)
+    {
+        OnTriggerExit(other);
+    }
 
     private void FixedUpdate() {
         if (mesh.transform.localPosition != targetPosition)

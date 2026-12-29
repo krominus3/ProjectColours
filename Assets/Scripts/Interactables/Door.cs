@@ -1,3 +1,4 @@
+using UnityEditor.Localization.Plugins.XLIFF.V12;
 using UnityEngine;
 
 public class Door : MonoBehaviour
@@ -12,6 +13,8 @@ public class Door : MonoBehaviour
     private Vector3 endPosition;
     private Vector3 targetPosition;
     private Vector3 currentVelocity = Vector3.zero;
+
+    private bool isInstant = false;
 
     private void Awake() {
         originalPosition = transform.position;
@@ -31,18 +34,23 @@ public class Door : MonoBehaviour
     private void FixedUpdate() {
         if (isMoving)
         {
-            transform.position = Vector3.SmoothDamp(
-                transform.position,
-                targetPosition,
-                ref currentVelocity,
-                moveTime,
-                moveSpeed,
-                Time.deltaTime
-            );
-            if (Vector3.Distance(transform.position,targetPosition) < 0.005f)
+            if (!isInstant)
             {
+                transform.position = Vector3.SmoothDamp(
+                    transform.position,
+                    targetPosition,
+                    ref currentVelocity,
+                    moveTime,
+                    moveSpeed,
+                    Time.deltaTime
+                );
+            }
+            if (Vector3.Distance(transform.position,targetPosition) < 0.005f || isInstant)
+            {
+                isInstant = false;
                 isMoving = false;
                 transform.position = targetPosition;
+                isInstant = false;
             }
         }
     }

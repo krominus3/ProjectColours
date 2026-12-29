@@ -66,9 +66,9 @@ public class LensInventory : MonoBehaviour
 
     private List<UnlockedLenses> unlockedLenses = new List<UnlockedLenses>()
     {
-        new UnlockedLenses() { lens = LensType.Red, isUnlocked = true},
-        new UnlockedLenses() { lens = LensType.Green, isUnlocked = true},
-        new UnlockedLenses() { lens = LensType.Blue, isUnlocked = true},
+        new UnlockedLenses() { lens = LensType.Red, isUnlocked = false},
+        new UnlockedLenses() { lens = LensType.Green, isUnlocked = false},
+        new UnlockedLenses() { lens = LensType.Blue, isUnlocked = false},
     };
     public List<UnlockedLenses> UnlockedLenses => unlockedLenses;
 
