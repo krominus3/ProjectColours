@@ -16,7 +16,7 @@ public class LensSlotUI : MonoBehaviour
         if (slotImage == null) slotImage = GetComponent<Image>();
         if (inventory == null) inventory = FindAnyObjectByType<LensInventory>();
         inventory.LensUnlocked += EnableSlot;
-        gameObject.SetActive(inventory.UnlockedLenses.FirstOrDefault(data => data.lens == lens.type).isUnlocked);
+        gameObject.SetActive(inventory.UnlockedLenses.FirstOrDefault(data => data.Key == lens.type).Value);
     }
 
     private void OnEnable()

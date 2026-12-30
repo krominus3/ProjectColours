@@ -22,6 +22,7 @@ public class SavePlayer : MonoBehaviour
         playerData.Has2Jump = playerLinks.Movement.HasExtraJump;
         playerData.HasDash = playerLinks.Dash.HasDash;
         playerData.Lenses = playerLinks.Inventory._equipped.Where(lens => lens != null).Select(lens => lens.type).ToList();
+        playerData.UnlockedLenses = playerLinks.Inventory.UnlockedLenses;
     }
 
     public void LoadData(PlayerData playerData)
@@ -39,6 +40,10 @@ public class SavePlayer : MonoBehaviour
         foreach(var lens in playerData.Lenses)
         {
             playerLinks.Inventory.Equip(GetLens(lens));
+        }
+        foreach(var lens in playerData.UnlockedLenses)
+        {
+            playerLinks.Inventory.UnlockLens(lens.Key,lens.Value);
         }
     }
 

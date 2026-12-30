@@ -10,6 +10,7 @@ public class PlayerData
     private bool has2Jump, hasDash;
     private float cameraPitch;
     private List<LensType> lenses;
+    private Dictionary<LensType,bool> unlockedLenses;
 
     public Vector3 Position { get => position; set => position = value; }
     public Quaternion Rotation { get => rotation; set => rotation = value; }
@@ -17,4 +18,5 @@ public class PlayerData
     public bool HasDash { get => hasDash; set => hasDash = value; }
     public float CameraPitch { get => cameraPitch; set => cameraPitch = value; }
     public List<LensType> Lenses { get => lenses; set => lenses = value; }
+    public Dictionary<LensType,bool> UnlockedLenses { get => unlockedLenses; set => unlockedLenses = value; }
 }

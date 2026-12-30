@@ -64,18 +64,18 @@ public class LensInventory : MonoBehaviour
 
     public event Action<LensType,bool> LensUnlocked;
 
-    private List<UnlockedLenses> unlockedLenses = new List<UnlockedLenses>()
+    private Dictionary<LensType,bool> unlockedLenses = new Dictionary<LensType,bool>()
     {
-        new UnlockedLenses() { lens = LensType.Red, isUnlocked = false},
-        new UnlockedLenses() { lens = LensType.Green, isUnlocked = false},
-        new UnlockedLenses() { lens = LensType.Blue, isUnlocked = false},
+        { LensType.Red, false},
+        { LensType.Green, false},
+        { LensType.Blue, false},
     };
-    public List<UnlockedLenses> UnlockedLenses => unlockedLenses;
+    public Dictionary<LensType,bool> UnlockedLenses => unlockedLenses;
 
-    public void UnlockLens(LensType lens, bool isUnlocked)
+    public void UnlockLens(LensType type, bool isUnlocked)
     {
-        unlockedLenses.FirstOrDefault(data => data.lens == lens).isUnlocked = isUnlocked;
-        LensUnlocked(lens,isUnlocked);
+        unlockedLenses[type] = isUnlocked;
+        LensUnlocked(type,isUnlocked);
     }
 }
 

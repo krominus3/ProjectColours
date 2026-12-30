@@ -72,7 +72,7 @@ public class BPlayerLensInput : MonoBehaviour
     private void Toggle(LensData lens)
     {
         if (lens == null || inventory == null) return;
-        if (!inventory.UnlockedLenses.FirstOrDefault(data => data.lens == lens.type).isUnlocked) return;
+        if (!inventory.UnlockedLenses.FirstOrDefault(data => data.Key == lens.type).Value) return;
 
         if (inventory.IsEquipped(lens))
         {
