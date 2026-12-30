@@ -197,6 +197,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 679714286e10c194d803b08134a17ef0, type: 2}
   _rend: {fileID: 0}
   isVisible: 0
+  lastButton: {fileID: 0}
 --- !u!114 &1662330850277998378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -675,7 +676,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.001, y: 1.005, z: 1.005}
+  m_LocalScale: {x: 1.001, y: 1.001, z: 1.001}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5659696258820807313}

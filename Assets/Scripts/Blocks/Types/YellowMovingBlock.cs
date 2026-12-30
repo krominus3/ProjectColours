@@ -192,7 +192,7 @@ public class YellowMovingBlock : MonoBehaviour
         Vector3 half = Vector3.Max(_rootObject.localScale * 0.5f - Vector3.one * PushSkin, Vector3.one * 0.01f);
 
         int count = Physics.BoxCastNonAlloc(_rootObject.position, half, direction, _castHits, _rootObject.rotation,
-                                            maxDistance + PushSkin + PlayerGap, wallMask, QueryTriggerInteraction.Ignore);
+                                            maxDistance, wallMask, QueryTriggerInteraction.Ignore);
 
         float free = maxDistance;
         for (int i = 0; i < count; i++)
