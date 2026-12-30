@@ -129,6 +129,11 @@ public class CyanMagnetBlock : MonoBehaviour
     private bool IsMagnetic(Collider col)
     {
         if (col.CompareTag(magneticTag)) return true;
+        if (col.CompareTag("Block"))
+        {
+            var color = col.GetComponentInParent<ColoredBlock>();
+            return color.baseColor == LensType.Yellow && !color.Trigger.GetComponentInParent<YellowMovingBlock>().HasArrow;
+        }
         if (col.CompareTag("Player"))
         {
             links = col.GetComponentInParent<PlayerLinks>();
@@ -151,6 +156,15 @@ public class CyanMagnetBlock : MonoBehaviour
         if (hit.rigidbody != null && !hit.rigidbody.isKinematic)
         {
             hit.rigidbody.AddForce(pull * magnetForce, ForceMode.Force);
+            return;
+        }
+
+        if (hit.collider.tag == "Block")
+        {
+            if (!Attracting && Vector3.Distance(hit.collider.transform.position,transform.position) > maxDistance - 1) return;
+            hit.collider.GetComponentInParent<ColoredBlock>().Trigger.GetComponentInParent<YellowMovingBlock>().Interact(pull,hit.point);
+            // if (Attracting && Vector3.Distance(hit.collider.transform.position,transform.position) <= 1f) return;
+            // hit.transform.position += pull*magnetForce*Time.deltaTime;
             return;
         }
 

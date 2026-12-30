@@ -43,6 +43,7 @@ public class YellowMovingBlock : MonoBehaviour
 
     // Проверка, есть ли активная стрелка
     private bool hasArrow => arrow != null && arrow.isActive;
+    public bool HasArrow => hasArrow;
 
     private bool IsYellow => _block == null || _block.currentColor == LensType.Yellow;
 
@@ -233,6 +234,7 @@ public class YellowMovingBlock : MonoBehaviour
 
     private void GatherRiders()
     {
+        if (!hasArrow) return;
         _riderCount = 0;
 
         Vector3 scale  = new Vector3(0.1f,1,0.1f);
