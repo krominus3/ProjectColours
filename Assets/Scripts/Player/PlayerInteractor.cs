@@ -82,6 +82,6 @@ public class PlayerInteractor : MonoBehaviour
         }
 
         if (yellowBlock != null)
-            yellowBlock.Interact(transform.forward, _hits[solidIndex].point);
+            yellowBlock.Interact(new Vector3(transform.forward.x,0,transform.forward.z), _hits[solidIndex].point);
     }
 }

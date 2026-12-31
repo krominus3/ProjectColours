@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 using UnityEngine;
 
@@ -145,10 +146,13 @@ public class YellowMovingBlock : MonoBehaviour
 
         Vector3 flatDir = new Vector3(playerLookDirection.x, 0, playerLookDirection.z).normalized;
         Vector3 snapDir;
-        if (Mathf.Abs(flatDir.x) > Mathf.Abs(flatDir.z))
-            snapDir = new Vector3(Mathf.Sign(flatDir.x), 0, 0);
-        else
-            snapDir = new Vector3(0, 0, Mathf.Sign(flatDir.z));
+
+        snapDir = VectorPlus.MaxStat(playerLookDirection,true).normalized;
+
+        // if (Mathf.Abs(flatDir.x) > Mathf.Abs(flatDir.z))
+        //     snapDir = new Vector3(Mathf.Sign(flatDir.x), 0, 0);
+        // else
+        //     snapDir = new Vector3(0, 0, Mathf.Sign(flatDir.z));
 
         if (_isMoving)
         {
